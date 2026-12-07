@@ -1,0 +1,41 @@
+no_rm,nama,jk,tgl_lahir,telepon,alamat,alergi,member,no_member
+RM-00001,Nur Rahmawati,P,1997-10-20,081200000001,"Jl. Melati No. 6, Kota Contoh",Seafood,Tidak,
+RM-00002,Mega Puspita,L,1994-05-10,081200000002,"Jl. Melati No. 24, Kota Contoh",Debu,Tidak,
+RM-00003,Sari Santoso,P,2012-03-03,081200000003,"Jl. Melati No. 18, Kota Contoh",Debu,Ya,MBR-001
+RM-00004,Intan Susanto,L,2015-06-13,081200000004,"Jl. Anggrek No. 13, Kota Contoh",Tidak ada,Tidak,
+RM-00005,Wahyu Ramadhan,P,2013-02-19,081200000005,"Jl. Mawar No. 49, Kota Contoh",Penisilin,Tidak,
+RM-00006,Lina Purnomo,P,1996-02-07,081200000006,"Jl. Melati No. 14, Kota Contoh",Tidak ada,Ya,MBR-002
+RM-00007,Ahmad Ramadhan,P,1967-12-11,081200000007,"Jl. Flamboyan No. 81, Kota Contoh",Debu,Tidak,
+RM-00008,Budi Pratiwi,L,1956-12-22,081200000008,"Jl. Kamboja No. 79, Kota Contoh",Antalgin,Tidak,
+RM-00009,Ani Santoso,L,1985-11-23,081200000009,"Jl. Flamboyan No. 82, Kota Contoh",Tidak ada,Tidak,
+RM-00010,Siti Puspita,P,1961-08-02,081200000010,"Jl. Melati No. 73, Kota Contoh",Tidak ada,Ya,MBR-003
+RM-00011,Wati Setiawan,L,2016-06-10,081200000011,"Jl. Cempaka No. 99, Kota Contoh",Tidak ada,Tidak,
+RM-00012,Hadi Handayani,P,2004-07-28,081200000012,"Jl. Mawar No. 32, Kota Contoh",Tidak ada,Tidak,
+RM-00013,Budi Hidayat,P,2012-10-25,081200000013,"Jl. Anggrek No. 60, Kota Contoh",Tidak ada,Tidak,
+RM-00014,Maya Hidayat,P,1984-05-06,081200000014,"Jl. Anggrek No. 93, Kota Contoh",Tidak ada,Tidak,
+RM-00015,Budi Firmansyah,P,2017-12-07,081200000015,"Jl. Anggrek No. 41, Kota Contoh",Tidak ada,Ya,MBR-004
+RM-00016,Wahyu Puspita,L,2003-03-18,081200000016,"Jl. Kamboja No. 81, Kota Contoh",Tidak ada,Tidak,
+RM-00017,Hadi Nugroho,L,1985-08-15,081200000017,"Jl. Mawar No. 73, Kota Contoh",Tidak ada,Tidak,
+RM-00018,Intan Anggraini,L,1980-04-22,081200000018,"Jl. Dahlia No. 33, Kota Contoh",Tidak ada,Tidak,
+RM-00019,Agus Ramadhan,P,2011-09-15,081200000019,"Jl. Mawar No. 8, Kota Contoh",Tidak ada,Tidak,
+RM-00020,Joko Pratiwi,P,2003-04-22,081200000020,"Jl. Kamboja No. 68, Kota Contoh",Tidak ada,Tidak,
+RM-00021,Fajar Anggraini,P,2013-05-27,081200000021,"Jl. Kenanga No. 24, Kota Contoh",Tidak ada,Tidak,
+RM-00022,Nita Pratiwi,P,1973-08-26,081200000022,"Jl. Kamboja No. 49, Kota Contoh",Tidak ada,Ya,MBR-005
+RM-00023,Siti Santoso,L,2018-01-21,081200000023,"Jl. Cempaka No. 73, Kota Contoh",Antalgin,Tidak,
+RM-00024,Intan Firmansyah,P,1974-09-16,081200000024,"Jl. Mawar No. 58, Kota Contoh",Seafood,Tidak,
+RM-00025,Maya Santoso,L,1982-03-28,081200000025,"Jl. Mawar No. 23, Kota Contoh",Antalgin,Tidak,
+RM-00026,Ahmad Wijaya,L,2009-07-18,081200000026,"Jl. Kenanga No. 41, Kota Contoh",Tidak ada,Tidak,
+RM-00027,Hendra Rahmawati,P,2012-10-28,081200000027,"Jl. Dahlia No. 31, Kota Contoh",Tidak ada,Tidak,
+RM-00028,Mega Handayani,P,1997-11-16,081200000028,"Jl. Mawar No. 79, Kota Contoh",Tidak ada,Tidak,
+RM-00029,Ahmad Maulana,L,1980-02-13,081200000029,"Jl. Kenanga No. 95, Kota Contoh",Tidak ada,Tidak,
+RM-00030,Sari Permata,P,1999-03-17,081200000030,"Jl. Anggrek No. 70, Kota Contoh",Tidak ada,Tidak,
+RM-00031,Agus Hidayat,L,2001-08-13,081200000031,"Jl. Kamboja No. 44, Kota Contoh",Tidak ada,Ya,MBR-006
+RM-00032,Wati Puspita,P,2006-10-18,081200000032,"Jl. Melati No. 67, Kota Contoh",Seafood,Tidak,
+RM-00033,Fajar Permata,L,1980-10-06,081200000033,"Jl. Cempaka No. 86, Kota Contoh",Seafood,Tidak,
+RM-00034,Rudi Ramadhan,L,1972-01-12,081200000034,"Jl. Melati No. 36, Kota Contoh",Tidak ada,Tidak,
+RM-00035,Nur Puspita,P,1991-03-11,081200000035,"Jl. Anggrek No. 43, Kota Contoh",Debu,Tidak,
+RM-00036,Hadi Purnomo,L,1989-02-15,081200000036,"Jl. Kamboja No. 6, Kota Contoh",Tidak ada,Tidak,
+RM-00037,Nur Permata,P,2004-02-10,081200000037,"Jl. Mawar No. 34, Kota Contoh",Debu,Tidak,
+RM-00038,Rina Nugroho,P,2008-05-08,081200000038,"Jl. Cempaka No. 58, Kota Contoh",Tidak ada,Tidak,
+RM-00039,Rizky Susanto,P,1992-06-15,081200000039,"Jl. Kenanga No. 82, Kota Contoh",Tidak ada,Tidak,
+RM-00040,Fajar Puspita,P,1967-03-04,081200000040,"Jl. Kenanga No. 56, Kota Contoh",Debu,Tidak,

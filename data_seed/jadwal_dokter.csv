@@ -1,0 +1,16 @@
+kode_dokter,hari,jam_mulai,jam_selesai,kuota_antrean
+DR01,Senin,08:00,12:00,25
+DR01,Selasa,08:00,12:00,25
+DR01,Rabu,08:00,12:00,25
+DR01,Kamis,08:00,12:00,25
+DR01,Jumat,08:00,12:00,25
+DR02,Senin,13:00,17:00,25
+DR02,Selasa,13:00,17:00,25
+DR02,Rabu,13:00,17:00,25
+DR02,Kamis,13:00,17:00,25
+DR02,Jumat,13:00,17:00,25
+DR03,Selasa,09:00,14:00,15
+DR03,Kamis,09:00,14:00,15
+DR03,Sabtu,09:00,14:00,15
+DR04,Rabu,14:00,18:00,15
+DR04,Jumat,14:00,18:00,15

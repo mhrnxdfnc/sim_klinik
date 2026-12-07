@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sim_klinik_root"
+              name="Klinik"
+              sequence="10"/>
+
+    <menuitem id="menu_sim_klinik_dashboard"
+              name="Dashboard Klinik"
+              parent="menu_sim_klinik_root"
+              action="action_klinik_dashboard"
+              sequence="5"/>
+
+    <menuitem id="menu_sim_klinik_pendaftaran"
+              name="Pendaftaran"
+              parent="menu_sim_klinik_root"
+              action="action_klinik_pendaftaran"
+              sequence="10"/>
+
+    <menuitem id="menu_sim_klinik_kunjungan"
+              name="Kunjungan"
+              parent="menu_sim_klinik_root"
+              action="action_klinik_kunjungan"
+              sequence="20"/>
+
+    <menuitem id="menu_sim_klinik_rekam_medis"
+              name="Rekam Medis"
+              parent="menu_sim_klinik_root"
+              action="action_klinik_rekam_medis"
+              sequence="25"/>
+
+    <menuitem id="menu_sim_klinik_pasien"
+              name="Pasien"
+              parent="menu_sim_klinik_root"
+              action="action_klinik_pasien"
+              sequence="30"/>
+
+    <menuitem id="menu_sim_klinik_jadwal_dokter"
+              name="Jadwal Dokter"
+              parent="menu_sim_klinik_root"
+              action="action_klinik_jadwal_dokter"
+              sequence="40"/>
+
+    <menuitem id="menu_sim_klinik_resep"
+              name="Resep Farmasi"
+              parent="menu_sim_klinik_root"
+              action="action_klinik_resep"
+              sequence="50"/>
+
+    <menuitem id="menu_sim_klinik_obat"
+              name="Daftar Obat &amp; Stok"
+              parent="menu_sim_klinik_root"
+              action="action_klinik_obat"
+              sequence="55"/>
+
+    <menuitem id="menu_sim_klinik_tagihan"
+              name="Tagihan &amp; Pembayaran"
+              parent="menu_sim_klinik_root"
+              action="action_klinik_tagihan"
+              sequence="60"/>
+
+    <menuitem id="menu_sim_klinik_laporan_root"
+              name="Laporan"
+              parent="menu_sim_klinik_root"
+              sequence="70"/>
+
+    <menuitem id="menu_sim_klinik_laporan_kunjungan"
+              name="Laporan Kunjungan"
+              parent="menu_sim_klinik_laporan_root"
+              action="action_klinik_laporan_kunjungan"
+              sequence="10"/>
+
+    <menuitem id="menu_sim_klinik_laporan_stok"
+              name="Laporan Stok Obat"
+              parent="menu_sim_klinik_laporan_root"
+              action="action_klinik_laporan_stok"
+              sequence="20"/>
+
+    <menuitem id="menu_sim_klinik_laporan_transaksi"
+              name="Laporan Transaksi"
+              parent="menu_sim_klinik_laporan_root"
+              action="action_klinik_laporan_transaksi"
+              sequence="30"/>
+
+    <menuitem id="menu_sim_klinik_laporan_ringkasan"
+              name="Dashboard &amp; Ringkasan"
+              parent="menu_sim_klinik_laporan_root"
+              action="action_klinik_laporan_ringkasan"
+              sequence="40"/>
+</odoo>

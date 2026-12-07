@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View Rekam Medis -->
+    <record id="view_klinik_rekam_medis_list" model="ir.ui.view">
+        <field name="name">klinik.rekam.medis.list</field>
+        <field name="model">klinik.rekam.medis</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Rekam Medis" default_order="tanggal desc, id desc">
+                <field name="name"/>
+                <field name="tanggal"/>
+                <field name="kunjungan_id"/>
+                <field name="no_rm"/>
+                <field name="pasien_id"/>
+                <field name="dokter_id"/>
+                <field name="kode_icd10"/>
+                <field name="diagnosa"/>
+                <field name="status_kunjungan" widget="badge"
+                       decoration-info="status_kunjungan == 'menunggu'"
+                       decoration-warning="status_kunjungan == 'diperiksa'"
+                       decoration-success="status_kunjungan == 'selesai'"
+                       decoration-danger="status_kunjungan == 'dibatalkan'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View Rekam Medis -->
+    <record id="view_klinik_rekam_medis_form" model="ir.ui.view">
+        <field name="name">klinik.rekam.medis.form</field>
+        <field name="model">klinik.rekam.medis</field>
+        <field name="arch" type="xml">
+            <form string="Rekam Medis Pasien">
+                <sheet>
+                    <field name="is_locked" invisible="1"/>
+                    <div class="alert alert-info" role="alert" invisible="not is_locked">
+                        Rekam medis ini terkunci (readonly) karena kunjungan tidak dalam status "Diperiksa" (atau sudah "Selesai"). Hanya Administrator yang dapat mengubahnya.
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Informasi Kunjungan &amp; Pasien">
+                            <field name="kunjungan_id" readonly="is_locked" required="1"/>
+                            <field name="pasien_id"/>
+                            <field name="no_rm"/>
+                            <field name="dokter_id"/>
+                            <field name="tanggal"/>
+                            <field name="status_kunjungan" widget="badge"/>
+                        </group>
+                        <group string="Tanda Vital (Opsional)">
+                            <field name="tekanan_darah" readonly="is_locked" placeholder="Contoh: 120/80 mmHg"/>
+                            <field name="berat_badan" readonly="is_locked"/>
+                            <field name="suhu_tubuh" readonly="is_locked"/>
+                        </group>
+                    </group>
+                    <group string="Hasil Pemeriksaan Medis">
+                        <field name="keluhan" readonly="is_locked" required="1" placeholder="Keluhan utama pasien..."/>
+                        <field name="kode_icd10" readonly="is_locked" placeholder="Contoh: J06.9"/>
+                        <field name="diagnosa" readonly="is_locked" required="1" placeholder="Diagnosa medis..."/>
+                        <field name="tindakan" readonly="is_locked" placeholder="Tindakan medis yang diberikan..."/>
+                        <field name="catatan_dokter" readonly="is_locked" placeholder="Catatan tambahan dokter..."/>
+                    </group>
+                    <notebook>
+                        <page string="Berkas Lampiran (Maks. 5 MB)" name="berkas_lampiran">
+                            <field name="berkas_ids" readonly="is_locked">
+                                <list string="Berkas Rekam Medis" editable="bottom">
+                                    <field name="name"/>
+                                    <field name="file_name" column_invisible="True"/>
+                                    <field name="file_data" filename="file_name"/>
+                                    <field name="ukuran_mb" string="Ukuran (MB)"/>
+                                    <field name="ukuran_bytes" string="Ukuran (Bytes)" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View Rekam Medis -->
+    <record id="view_klinik_rekam_medis_search" model="ir.ui.view">
+        <field name="name">klinik.rekam.medis.search</field>
+        <field name="model">klinik.rekam.medis</field>
+        <field name="arch" type="xml">
+            <search string="Cari Rekam Medis">
+                <field name="name"/>
+                <field name="kunjungan_id"/>
+                <field name="pasien_id"/>
+                <field name="no_rm"/>
+                <field name="dokter_id"/>
+                <field name="kode_icd10"/>
+                <field name="diagnosa"/>
+                <group>
+                    <filter string="Dokter" name="group_dokter" context="{'group_by': 'dokter_id'}"/>
+                    <filter string="Tanggal" name="group_tanggal" context="{'group_by': 'tanggal'}"/>
+                    <filter string="Kode ICD-10" name="group_icd10" context="{'group_by': 'kode_icd10'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Rekam Medis -->
+    <record id="action_klinik_rekam_medis" model="ir.actions.act_window">
+        <field name="name">Rekam Medis</field>
+        <field name="res_model">klinik.rekam.medis</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_klinik_rekam_medis_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum Ada Data Rekam Medis
+            </p>
+            <p>
+                Rekam medis dibuat oleh Dokter saat kunjungan pasien berstatus "Diperiksa".
+            </p>
+        </field>
+    </record>
+</odoo>

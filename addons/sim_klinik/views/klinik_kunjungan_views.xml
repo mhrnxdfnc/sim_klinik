@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View Kunjungan -->
+    <record id="view_klinik_kunjungan_list" model="ir.ui.view">
+        <field name="name">klinik.kunjungan.list</field>
+        <field name="model">klinik.kunjungan</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Kunjungan Pasien" default_order="tanggal desc, jam_daftar desc, id desc">
+                <field name="name"/>
+                <field name="tanggal"/>
+                <field name="jam_daftar"/>
+                <field name="nomor_antrean"/>
+                <field name="no_rm"/>
+                <field name="pasien_id"/>
+                <field name="kode_dokter"/>
+                <field name="dokter_id"/>
+                <field name="layanan_id"/>
+                <field name="state" widget="badge"
+                       decoration-muted="state == 'draft'"
+                       decoration-info="state == 'menunggu'"
+                       decoration-warning="state == 'diperiksa'"
+                       decoration-success="state == 'selesai'"
+                       decoration-danger="state == 'dibatalkan'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View Kunjungan -->
+    <record id="view_klinik_kunjungan_form" model="ir.ui.view">
+        <field name="name">klinik.kunjungan.form</field>
+        <field name="model">klinik.kunjungan</field>
+        <field name="arch" type="xml">
+            <form string="Kunjungan Pasien">
+                <header>
+                    <button name="action_set_menunggu" string="Masuk Antrean" type="object"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_set_diperiksa" string="Mulai Pemeriksaan" type="object"
+                            class="oe_highlight" invisible="state != 'menunggu'"/>
+                    <button name="action_open_rekam_medis" string="Rekam Medis" type="object"
+                            class="btn-primary" invisible="state not in ('diperiksa', 'selesai') and not rekam_medis_id"/>
+                    <button name="action_open_resep" string="Resep Obat" type="object"
+                            class="btn-secondary" invisible="state not in ('diperiksa', 'selesai') and resep_count == 0"/>
+                    <button name="action_set_selesai" string="Selesai" type="object"
+                            class="oe_highlight" invisible="state != 'diperiksa'"/>
+                    <button name="action_buat_tagihan" string="Buat Tagihan" type="object"
+                            class="oe_highlight"
+                            groups="sim_klinik.group_klinik_kasir,sim_klinik.group_klinik_admin,base.group_system"
+                            invisible="state != 'selesai' or move_id"/>
+                    <button name="action_register_payment_kunjungan" string="Bayar Tagihan" type="object"
+                            class="btn-primary"
+                            groups="sim_klinik.group_klinik_kasir,sim_klinik.group_klinik_admin,base.group_system"
+                            invisible="not move_id or payment_state in ('paid', 'in_payment')"/>
+                    <button name="action_set_dibatalkan" string="Batalkan" type="object"
+                            invisible="state in ('selesai', 'dibatalkan')"/>
+                    <button name="action_set_draft" string="Reset ke Draft" type="object"
+                            invisible="state != 'dibatalkan'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,menunggu,diperiksa,selesai"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_tagihan"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-pencil-square-o"
+                                invisible="move_count == 0">
+                            <field name="move_count" widget="statinfo" string="Tagihan"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <span class="text-muted">Antrean: </span>
+                            <field name="nomor_antrean" readonly="1" class="oe_inline"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group string="Data Pasien">
+                            <field name="pasien_id" context="{'default_is_pasien': True}"/>
+                            <field name="no_rm"/>
+                            <field name="is_member"/>
+                        </group>
+                        <group string="Dokter &amp; Layanan">
+                            <field name="dokter_id"/>
+                            <field name="kode_dokter"/>
+                            <field name="jadwal_id" readonly="1"/>
+                            <field name="layanan_id" context="{'default_type': 'service'}"/>
+                            <field name="harga_layanan"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Waktu Pendaftaran">
+                            <field name="tanggal"/>
+                            <field name="jam_daftar"/>
+                        </group>
+                        <group string="Catatan">
+                            <field name="rekam_medis_id" readonly="1"/>
+                            <field name="resep_count" invisible="1"/>
+                            <field name="move_id" readonly="1"/>
+                            <field name="amount_total_tagihan" invisible="not move_id"/>
+                            <field name="payment_state" widget="badge" invisible="not move_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="catatan"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View Kunjungan berdasarkan Status -->
+    <record id="view_klinik_kunjungan_kanban" model="ir.ui.view">
+        <field name="name">klinik.kunjungan.kanban</field>
+        <field name="model">klinik.kunjungan</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="nomor_antrean"/>
+                <field name="pasien_id"/>
+                <field name="no_rm"/>
+                <field name="dokter_id"/>
+                <field name="layanan_id"/>
+                <field name="tanggal"/>
+                <field name="jam_daftar"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong class="fs-5 text-primary">
+                                <field name="nomor_antrean"/>
+                            </strong>
+                            <span class="badge text-bg-secondary">
+                                <field name="name"/>
+                            </span>
+                        </div>
+                        <div class="fw-bold">
+                            <field name="pasien_id"/>
+                            (<field name="no_rm"/>)
+                        </div>
+                        <div class="text-muted small">
+                            Dokter: <field name="dokter_id"/>
+                        </div>
+                        <div class="text-muted small">
+                            Layanan: <field name="layanan_id"/>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top small">
+                            <span><field name="tanggal"/> <field name="jam_daftar"/></span>
+                            <field name="state" widget="label_selection"
+                                   options="{'classes': {'draft': 'secondary', 'menunggu': 'info', 'diperiksa': 'warning', 'selesai': 'success', 'dibatalkan': 'danger'}}"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View Kunjungan -->
+    <record id="view_klinik_kunjungan_search" model="ir.ui.view">
+        <field name="name">klinik.kunjungan.search</field>
+        <field name="model">klinik.kunjungan</field>
+        <field name="arch" type="xml">
+            <search string="Cari Kunjungan">
+                <field name="name" string="No. Kunjungan / Antrean"
+                       filter_domain="['|', ('name', 'ilike', self), ('nomor_antrean', 'ilike', self)]"/>
+                <field name="pasien_id"/>
+                <field name="no_rm"/>
+                <field name="dokter_id"/>
+                <field name="layanan_id"/>
+                <field name="tanggal"/>
+                <filter string="Hari Ini" name="filter_hari_ini"
+                        domain="[('tanggal', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Filter Tanggal" name="filter_tanggal_date" date="tanggal"/>
+                <separator/>
+                <filter string="Menunggu" name="filter_menunggu" domain="[('state', '=', 'menunggu')]"/>
+                <filter string="Diperiksa" name="filter_diperiksa" domain="[('state', '=', 'diperiksa')]"/>
+                <filter string="Selesai" name="filter_selesai" domain="[('state', '=', 'selesai')]"/>
+                <group>
+                    <filter string="Dokter" name="group_dokter" context="{'group_by': 'dokter_id'}"/>
+                    <filter string="Tanggal (Hari)" name="group_tanggal" context="{'group_by': 'tanggal:day'}"/>
+                    <filter string="Layanan" name="group_layanan" context="{'group_by': 'layanan_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Pendaftaran (membuka Kunjungan / Pendaftaran Baru) -->
+    <record id="action_klinik_pendaftaran" model="ir.actions.act_window">
+        <field name="name">Pendaftaran Kunjungan</field>
+        <field name="res_model">klinik.kunjungan</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'default_state': 'menunggu'}</field>
+        <field name="search_view_id" ref="view_klinik_kunjungan_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Buat Pendaftaran Kunjungan Baru
+            </p>
+            <p>
+                Nomor antrean unik per dokter per tanggal (format DRxx-001) akan diterbitkan secara otomatis.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action Kunjungan (Daftar & Kanban Status Kunjungan) -->
+    <record id="action_klinik_kunjungan" model="ir.actions.act_window">
+        <field name="name">Kunjungan</field>
+        <field name="res_model">klinik.kunjungan</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_klinik_kunjungan_search"/>
+    </record>
+</odoo>

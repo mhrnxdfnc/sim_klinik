@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_sim_klinik" model="ir.ui.view">
+        <field name="name">hr.employee.form.sim.klinik</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_title']" position="after">
+                <field name="is_dokter"/>
+                <field name="kode_dokter" invisible="not is_dokter" placeholder="Contoh: DR01"/>
+                <field name="spesialis" invisible="not is_dokter" placeholder="Contoh: Dokter Umum"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Jadwal Praktik Klinik" name="jadwal_praktik_klinik" invisible="not is_dokter">
+                    <field name="jadwal_dokter_ids">
+                        <list string="Jadwal Praktik" editable="bottom">
+                            <field name="hari"/>
+                            <field name="jam_mulai" widget="float_time"/>
+                            <field name="jam_selesai" widget="float_time"/>
+                            <field name="kuota_antrean"/>
+                            <field name="active"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

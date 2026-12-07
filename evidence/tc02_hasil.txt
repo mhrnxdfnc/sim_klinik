@@ -1,0 +1,63 @@
+================================================================================
+HASIL PENGUJIAN TC-02 (KF-01 / BUG025) - CONCURRENCY NOMOR ANTREAN SIM-KLINIK
+================================================================================
+Waktu Eksekusi   : 2026-11-22 18:59:34
+Endpoint API     : POST http://localhost:8069/json/2/klinik.kunjungan/create
+Database Target  : sim_klinik (Header X-Odoo-Database: sim_klinik)
+Autentikasi      : Authorization: bearer <ODOO_API_KEY dari .env>
+Dokter & Tanggal : DR01 (dr. Ratna Wulandari) | Tanggal: 2026-11-23 (Senin)
+Konfigurasi Uji  : 2 Thread Paralel (20 pasangan = 40 kunjungan, RM-00001..RM-00040)
+Total Durasi     : 10.198 detik
+--------------------------------------------------------------------------------
+Jumlah Request Berhasil : 40 / 40
+Jumlah Error            : 0
+Jumlah Nomor Unik       : 40
+Jumlah Nomor Duplikat   : 0
+Rentang Nomor Antrean   : DR01-001 s.d. DR01-040
+Berurutan Lengkap 1..40 : YA
+STATUS AKHIR TC-02      : LULUS (PASS)
+--------------------------------------------------------------------------------
+RINCIAN 40 KUNJUNGAN YANG DIBUAT SECARA PARALEL:
+ No |    ID | No. Kunjungan | No. Antrean | No. RM     | Petugas    | Waktu (ms)
+--------------------------------------------------------------------------------
+  1 |     1 | KJ-0001    | DR01-001   | RM-00002   | Petugas-1  |      117.0
+  2 |     2 | KJ-0002    | DR01-002   | RM-00003   | Petugas-2  |       83.5
+  3 |     3 | KJ-0003    | DR01-003   | RM-00004   | Petugas-1  |      115.7
+  4 |     4 | KJ-0004    | DR01-004   | RM-00005   | Petugas-2  |       93.2
+  5 |     5 | KJ-0005    | DR01-005   | RM-00006   | Petugas-1  |       82.2
+  6 |     6 | KJ-0006    | DR01-006   | RM-00007   | Petugas-2  |       68.5
+  7 |     7 | KJ-0007    | DR01-007   | RM-00008   | Petugas-1  |       73.6
+  8 |     8 | KJ-0008    | DR01-008   | RM-00009   | Petugas-2  |       78.5
+  9 |     9 | KJ-0009    | DR01-009   | RM-00010   | Petugas-1  |       77.4
+ 10 |    10 | KJ-0010    | DR01-010   | RM-00011   | Petugas-2  |       79.9
+ 11 |    11 | KJ-0011    | DR01-011   | RM-00012   | Petugas-1  |       72.5
+ 12 |    12 | KJ-0012    | DR01-012   | RM-00013   | Petugas-2  |      194.4
+ 13 |    13 | KJ-0013    | DR01-013   | RM-00014   | Petugas-1  |       76.5
+ 14 |    14 | KJ-0014    | DR01-014   | RM-00015   | Petugas-2  |       80.0
+ 15 |    15 | KJ-0015    | DR01-015   | RM-00016   | Petugas-1  |       72.0
+ 16 |    16 | KJ-0016    | DR01-016   | RM-00017   | Petugas-2  |       83.3
+ 17 |    17 | KJ-0017    | DR01-017   | RM-00018   | Petugas-1  |       75.2
+ 18 |    18 | KJ-0018    | DR01-018   | RM-00019   | Petugas-2  |       74.2
+ 19 |    19 | KJ-0019    | DR01-019   | RM-00020   | Petugas-1  |       77.2
+ 20 |    20 | KJ-0020    | DR01-020   | RM-00021   | Petugas-2  |      118.0
+ 21 |    21 | KJ-0021    | DR01-021   | RM-00022   | Petugas-1  |      128.7
+ 22 |    22 | KJ-0022    | DR01-022   | RM-00023   | Petugas-2  |       98.0
+ 23 |    23 | KJ-0023    | DR01-023   | RM-00024   | Petugas-1  |       97.7
+ 24 |    24 | KJ-0024    | DR01-024   | RM-00025   | Petugas-2  |       99.3
+ 25 |    25 | KJ-0025    | DR01-025   | RM-00026   | Petugas-1  |      108.7
+ 26 |    26 | KJ-0026    | DR01-026   | RM-00027   | Petugas-2  |       97.2
+ 27 |    27 | KJ-0027    | DR01-027   | RM-00028   | Petugas-1  |       92.8
+ 28 |    28 | KJ-0028    | DR01-028   | RM-00029   | Petugas-2  |       98.1
+ 29 |    29 | KJ-0029    | DR01-029   | RM-00030   | Petugas-1  |       75.9
+ 30 |    30 | KJ-0030    | DR01-030   | RM-00031   | Petugas-2  |      148.4
+ 31 |    31 | KJ-0031    | DR01-031   | RM-00032   | Petugas-1  |      114.6
+ 32 |    32 | KJ-0032    | DR01-032   | RM-00033   | Petugas-2  |       99.0
+ 33 |    33 | KJ-0033    | DR01-033   | RM-00034   | Petugas-1  |       78.9
+ 34 |    34 | KJ-0034    | DR01-034   | RM-00035   | Petugas-2  |       89.1
+ 35 |    35 | KJ-0035    | DR01-035   | RM-00036   | Petugas-1  |       89.9
+ 36 |    36 | KJ-0036    | DR01-036   | RM-00037   | Petugas-2  |       82.3
+ 37 |    37 | KJ-0037    | DR01-037   | RM-00038   | Petugas-1  |       74.2
+ 38 |    38 | KJ-0038    | DR01-038   | RM-00039   | Petugas-2  |       68.0
+ 39 |    39 | KJ-0039    | DR01-039   | RM-00040   | Petugas-1  |       70.8
+ 40 |    40 | KJ-0040    | DR01-040   | RM-00001   | Petugas-2  |    10194.3
+================================================================================

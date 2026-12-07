@@ -1,0 +1,252 @@
+kategori,id_referensi,komponen,nilai_ekspektasi_csv,nilai_aktual_orm,selisih_numerik,status,keterangan
+Format Nomor Antrean,KJ-0001,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0001,subtotal_layanan,30000,30000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0001,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0001,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0001,total_tagihan,30000,30000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0001,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0002,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0002,subtotal_layanan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0002,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0002,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0002,total_tagihan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0002,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0003,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0003,subtotal_layanan,75000,75000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0003,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0003,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0003,total_tagihan,75000,75000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0003,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0004,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0004,subtotal_layanan,30000,30000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0004,subtotal_obat,0,0,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0004,diskon_member,3000,3000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0004,total_tagihan,27000,27000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0004,jumlah_item_resep,0,0,0,COCOK,Member=Ya
+Format Nomor Antrean,KJ-0005,nomor_antrean,03-001,DR03-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '03-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR03-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0005,subtotal_layanan,90000,90000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0005,subtotal_obat,40000,40000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0005,diskon_member,13000,13000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0005,total_tagihan,117000,117000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0005,jumlah_item_resep,2,2,0,COCOK,Member=Ya
+Format Nomor Antrean,KJ-0006,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0006,subtotal_layanan,30000,30000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0006,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0006,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0006,total_tagihan,30000,30000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0006,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0007,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0007,subtotal_layanan,30000,30000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0007,subtotal_obat,0,0,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0007,diskon_member,3000,3000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0007,total_tagihan,27000,27000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0007,jumlah_item_resep,0,0,0,COCOK,Member=Ya
+Format Nomor Antrean,KJ-0008,nomor_antrean,04-001,DR04-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '04-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR04-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0008,subtotal_layanan,80000,80000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0008,subtotal_obat,49000,49000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0008,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0008,total_tagihan,129000,129000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0008,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0009,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0009,subtotal_layanan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0009,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0009,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0009,total_tagihan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0009,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0010,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0010,subtotal_layanan,30000,30000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0010,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0010,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0010,total_tagihan,30000,30000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0010,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0011,nomor_antrean,03-001,DR03-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '03-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR03-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0011,subtotal_layanan,90000,90000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0011,subtotal_obat,51500,51500,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0011,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0011,total_tagihan,141500,141500,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0011,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0012,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0012,subtotal_layanan,75000,75000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0012,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0012,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0012,total_tagihan,75000,75000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0012,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0013,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0013,subtotal_layanan,75000,75000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0013,subtotal_obat,65500,65500,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0013,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0013,total_tagihan,140500,140500,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0013,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0014,nomor_antrean,04-001,DR04-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '04-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR04-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0014,subtotal_layanan,80000,80000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0014,subtotal_obat,38200,38200,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0014,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0014,total_tagihan,118200,118200,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0014,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0015,nomor_antrean,03-001,DR03-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '03-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR03-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0015,subtotal_layanan,90000,90000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0015,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0015,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0015,total_tagihan,90000,90000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0015,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0016,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0016,subtotal_layanan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0016,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0016,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0016,total_tagihan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0016,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0017,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0017,subtotal_layanan,60000,60000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0017,subtotal_obat,52800,52800,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0017,diskon_member,11280,11280,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0017,total_tagihan,101520,101520,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0017,jumlah_item_resep,2,2,0,COCOK,Member=Ya
+Format Nomor Antrean,KJ-0018,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0018,subtotal_layanan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0018,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0018,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0018,total_tagihan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0018,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0019,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0019,subtotal_layanan,75000,75000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0019,subtotal_obat,46400,46400,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0019,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0019,total_tagihan,121400,121400,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0019,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0020,nomor_antrean,03-001,DR03-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '03-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR03-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0020,subtotal_layanan,90000,90000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0020,subtotal_obat,51000,51000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0020,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0020,total_tagihan,141000,141000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0020,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0021,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0021,subtotal_layanan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0021,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0021,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0021,total_tagihan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0021,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0022,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0022,subtotal_layanan,60000,60000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0022,subtotal_obat,24000,24000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0022,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0022,total_tagihan,84000,84000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0022,jumlah_item_resep,1,1,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0023,nomor_antrean,04-001,DR04-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '04-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR04-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0023,subtotal_layanan,80000,80000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0023,subtotal_obat,49000,49000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0023,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0023,total_tagihan,129000,129000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0023,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0024,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0024,subtotal_layanan,75000,75000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0024,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0024,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0024,total_tagihan,75000,75000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0024,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0025,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0025,subtotal_layanan,60000,60000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0025,subtotal_obat,33000,33000,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0025,diskon_member,9300,9300,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0025,total_tagihan,83700,83700,0,COCOK,Member=Ya
+Tagihan Kunjungan,KJ-0025,jumlah_item_resep,3,3,0,COCOK,Member=Ya
+Format Nomor Antrean,KJ-0026,nomor_antrean,03-001,DR03-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '03-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR03-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0026,subtotal_layanan,90000,90000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0026,subtotal_obat,52500,52500,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0026,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0026,total_tagihan,142500,142500,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0026,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0027,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0027,subtotal_layanan,60000,60000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0027,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0027,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0027,total_tagihan,60000,60000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0027,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0028,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0028,subtotal_layanan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0028,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0028,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0028,total_tagihan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0028,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0029,nomor_antrean,04-001,DR04-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '04-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR04-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0029,subtotal_layanan,80000,80000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0029,subtotal_obat,33400,33400,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0029,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0029,total_tagihan,113400,113400,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0029,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0030,nomor_antrean,03-001,DR03-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '03-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR03-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0030,subtotal_layanan,90000,90000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0030,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0030,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0030,total_tagihan,90000,90000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0030,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0031,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0031,subtotal_layanan,60000,60000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0031,subtotal_obat,20000,20000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0031,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0031,total_tagihan,80000,80000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0031,jumlah_item_resep,1,1,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0032,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0032,subtotal_layanan,60000,60000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0032,subtotal_obat,22400,22400,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0032,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0032,total_tagihan,82400,82400,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0032,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0033,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0033,subtotal_layanan,75000,75000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0033,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0033,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0033,total_tagihan,75000,75000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0033,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0034,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0034,subtotal_layanan,30000,30000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0034,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0034,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0034,total_tagihan,30000,30000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0034,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0035,nomor_antrean,03-001,DR03-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '03-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR03-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0035,subtotal_layanan,90000,90000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0035,subtotal_obat,44000,44000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0035,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0035,total_tagihan,134000,134000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0035,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0036,nomor_antrean,01-001,DR01-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '01-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR01-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0036,subtotal_layanan,60000,60000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0036,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0036,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0036,total_tagihan,60000,60000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0036,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0037,nomor_antrean,02-001,DR02-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '02-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR02-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0037,subtotal_layanan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0037,subtotal_obat,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0037,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0037,total_tagihan,25000,25000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0037,jumlah_item_resep,0,0,0,COCOK,Member=Tidak
+Format Nomor Antrean,KJ-0038,nomor_antrean,04-001,DR04-001,0,CATATAN_FORMAT_PREFIX_DR,"CSV kunjungan.csv menulis '04-001', sedangkan spesifikasi Prompt 2 / TC-01 mewajibkan format 'DRxx-001' ('DR04-001'). Nomor urut harian sama."
+Tagihan Kunjungan,KJ-0038,subtotal_layanan,80000,80000,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0038,subtotal_obat,45400,45400,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0038,diskon_member,0,0,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0038,total_tagihan,125400,125400,0,COCOK,Member=Tidak
+Tagihan Kunjungan,KJ-0038,jumlah_item_resep,2,2,0,COCOK,Member=Tidak
+Stok Akhir Obat,OB01,stok_akhir,480,480,0,COCOK,Stok awal = 500
+Stok Akhir Obat,OB02,stok_akhir,225,225,0,COCOK,Stok awal = 300
+Stok Akhir Obat,OB03,stok_akhir,156,156,0,COCOK,Stok awal = 250
+Stok Akhir Obat,OB04,stok_akhir,200,200,0,COCOK,Stok awal = 200
+Stok Akhir Obat,OB05,stok_akhir,382,382,0,COCOK,Stok awal = 400
+Stok Akhir Obat,OB06,stok_akhir,200,200,0,COCOK,Stok awal = 200
+Stok Akhir Obat,OB07,stok_akhir,150,150,0,COCOK,Stok awal = 150
+Stok Akhir Obat,OB08,stok_akhir,210,210,0,COCOK,Stok awal = 300
+Stok Akhir Obat,OB09,stok_akhir,180,180,0,COCOK,Stok awal = 180
+Stok Akhir Obat,OB10,stok_akhir,245,245,0,COCOK,Stok awal = 250
+Stok Akhir Obat,OB11,stok_akhir,12,12,0,COCOK,Stok awal = 12
+Stok Akhir Obat,OB12,stok_akhir,250,250,0,COCOK,Stok awal = 250
+Stok Akhir Obat,OB13,stok_akhir,186,186,0,COCOK,Stok awal = 220
+Stok Akhir Obat,OB14,stok_akhir,174,174,0,COCOK,Stok awal = 200
+Stok Akhir Obat,OB15,stok_akhir,300,300,0,COCOK,Stok awal = 300
+Stok Akhir Obat,OB16,stok_akhir,382,382,0,COCOK,Stok awal = 400
+Stok Akhir Obat,OB17,stok_akhir,60,60,0,COCOK,Stok awal = 60
+Stok Akhir Obat,OB18,stok_akhir,220,220,0,COCOK,Stok awal = 220
+Stok Akhir Obat,OB19,stok_akhir,142,142,0,COCOK,Stok awal = 150
+Stok Akhir Obat,OB20,stok_akhir,35,35,0,COCOK,Stok awal = 40
+Ringkasan Dataset,ALL_SEED,jumlah_kunjungan,38,38,0,COCOK,Agregat seluruh 38 kunjungan seed
+Ringkasan Dataset,ALL_SEED,total_diskon_member,39580,39580,0,COCOK,Agregat seluruh 38 kunjungan seed
+Ringkasan Dataset,ALL_SEED,total_pendapatan,2933520,2933520,0,COCOK,Agregat seluruh 38 kunjungan seed

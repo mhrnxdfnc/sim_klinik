@@ -1,0 +1,140 @@
+
+2026-11-25 07:15:14,931 491 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+2026-11-25 07:15:14,932 491 INFO ? odoo: Odoo version 19.0-20261112 
+2026-11-25 07:15:14,933 491 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-11-25 07:15:14,933 491 INFO ? odoo: addons paths: _NamespacePath(['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/19.0', '/mnt/extra-addons', '/mnt/oca-server-auth', '/usr/lib/python3/dist-packages/addons']) 
+2026-11-25 07:15:14,933 491 INFO ? odoo: database: odoo@odoo-db:5432 
+2026-11-25 07:15:15,999 491 INFO ? odoo.service.server: HTTP service (werkzeug) running on 18c804af559c:8099 
+2026-11-25 07:15:16,060 491 INFO sim_klinik_test odoo.tests.common: Importing test framework 
+2026-11-25 07:15:16,123 491 INFO sim_klinik_test odoo.modules.loading: loading 1 modules... 
+2026-11-25 07:15:16,134 491 INFO sim_klinik_test odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2026-11-25 07:15:16,194 491 INFO sim_klinik_test odoo.modules.loading: updating modules list 
+2026-11-25 07:15:16,199 491 INFO sim_klinik_test odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-11-25 07:15:20,404 491 INFO sim_klinik_test odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ['SIM-Klinik (Klinik Sehat Sentosa)'] to user __system__ #1 via n/a 
+2026-11-25 07:15:20,404 491 INFO sim_klinik_test odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ['SIM-Klinik (Klinik Sehat Sentosa)'] to user __system__ #1 via n/a 
+2026-11-25 07:15:23,610 491 INFO sim_klinik_test odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to user __system__ #1 via n/a 
+2026-11-25 07:15:23,685 491 INFO sim_klinik_test odoo.modules.loading: loading 76 modules... 
+2026-11-25 07:15:25,965 491 INFO sim_klinik_test odoo.modules.loading: Loading module sim_klinik (76/76) 
+2026-11-25 07:15:26,816 491 INFO sim_klinik_test odoo.registry: module sim_klinik: creating or updating database tables 
+2026-11-25 07:15:27,386 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/security/sim_klinik_security.xml 
+2026-11-25 07:15:27,652 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/security/ir.model.access.csv 
+2026-11-25 07:15:27,720 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/data/ir_sequence_data.xml 
+2026-11-25 07:15:27,743 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/views/res_partner_views.xml 
+2026-11-25 07:15:27,912 491 INFO sim_klinik_test odoo.models.unlink: User #1 deleted ir.actions.act_window.view records with IDs: [288, 289] 
+2026-11-25 07:15:27,928 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/views/hr_employee_views.xml 
+2026-11-25 07:15:28,031 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/views/klinik_jadwal_dokter_views.xml 
+2026-11-25 07:15:28,078 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/views/klinik_kunjungan_views.xml 
+2026-11-25 07:15:28,147 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/views/klinik_rekam_medis_views.xml 
+2026-11-25 07:15:28,203 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/views/klinik_resep_views.xml 
+2026-11-25 07:15:28,371 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/views/account_move_views.xml 
+2026-11-25 07:15:28,546 491 INFO sim_klinik_test odoo.models.unlink: User #1 deleted ir.actions.act_window.view records with IDs: [290, 291] 
+2026-11-25 07:15:28,559 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/views/klinik_laporan_views.xml 
+2026-11-25 07:15:28,667 491 INFO sim_klinik_test odoo.models.unlink: User #1 deleted ir.actions.act_window.view records with IDs: [292, 293, 294] 
+2026-11-25 07:15:28,725 491 INFO sim_klinik_test odoo.models.unlink: User #1 deleted ir.actions.act_window.view records with IDs: [295, 296, 297, 298] 
+2026-11-25 07:15:28,735 491 INFO sim_klinik_test odoo.modules.loading: loading sim_klinik/views/klinik_menus.xml 
+2026-11-25 07:15:29,124 491 INFO sim_klinik_test odoo.modules.loading: Module sim_klinik loaded in 3.16s, 1055 queries (+1055 other) 
+2026-11-25 07:15:29,124 491 INFO sim_klinik_test odoo.modules.loading: 76 modules loaded in 5.44s, 1055 queries (+1055 extra) 
+2026-11-25 07:15:31,457 491 INFO sim_klinik_test odoo.modules.loading: Modules loaded. 
+2026-11-25 07:15:31,484 491 INFO sim_klinik_test odoo.registry: Registry changed, signaling through the database 
+2026-11-25 07:15:31,490 491 INFO sim_klinik_test odoo.registry: Registry loaded in 15.489s 
+2026-11-25 07:15:31,490 491 INFO sim_klinik_test odoo.service.server: Starting post tests 
+2026-11-25 07:15:31,495 491 INFO sim_klinik_test odoo.addons.base.models.ir_qweb: Pregenerating assets bundles 
+2026-11-25 07:15:35,207 491 INFO sim_klinik_test odoo.addons.base.models.ir_qweb: JS Assets bundles generated in 1.6694409847259521 seconds 
+2026-11-25 07:15:35,906 491 INFO sim_klinik_test odoo.addons.base.models.ir_qweb: CSS Assets bundles generated in 0.6982483863830566 seconds 
+2026-11-25 07:15:37,025 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <farmasi_uji> to <f.f@example.com> 
+2026-11-25 07:15:37,040 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_farmasi_resep: Starting TestFarmasiResep.test_reproduksi_rsp0001_kj0041_stock_sms_dan_pesan_error_spesifik_obat ... 
+2026-11-25 07:15:37,607 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_farmasi_resep: Starting TestFarmasiResep.test_resep_tidak_bisa_diserahkan_dua_kali_dan_peringatan_stok_minimum ... 
+2026-11-25 07:15:37,893 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_farmasi_resep: Starting TestFarmasiResep.test_tc06_farmasi_resep_1_item ... 
+2026-11-25 07:15:38,121 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_farmasi_resep: Starting TestFarmasiResep.test_tc07_farmasi_resep_3_item_multi_line ... 
+2026-11-25 07:15:38,385 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_farmasi_resep: Starting TestFarmasiResep.test_tc08_resep_stok_tidak_cukup_ditolak ... 
+2026-11-25 07:15:38,624 491 INFO sim_klinik_test odoo.addons.base.models.ir_attachment: filestore gc 2 checked, 2 removed 
+2026-11-25 07:15:38,632 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_http_json2_keamanan: Starting TestHttpJson2Keamanan.test_tc13_http_json2_pendaftaran_baca_rekam_medis_ditolak ... 
+2026-11-25 07:15:38,928 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <pendaftaran_http_tc13@sehatsentosa.test> to <pendaftaran_http_tc13@sehatsentosa.test> 
+2026-11-25 07:15:39,175 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <dokter_http_tc13@sehatsentosa.test> to <dokter_http_tc13@sehatsentosa.test> 
+2026-11-25 07:15:39,445 491 INFO sim_klinik_test odoo.addons.base.models.res_users: Users API Keys generated: scope: <rpc> for 'pendaftaran_http_tc13@sehatsentosa.test' (#283) from n/a 
+2026-11-25 07:15:39,486 491 INFO sim_klinik_test odoo.addons.base.models.ir_http: Generating routing map for key None 
+2026-11-25 07:15:39,540 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 283, model: klinik.rekam.medis 
+2026-11-25 07:15:39,553 491 WARNING sim_klinik_test odoo.http: You are not allowed to access 'Rekam Medis Kunjungan Pasien Klinik' (klinik.rekam.medis) records.
+
+This operation is allowed for the following groups:
+	- SIM-Klinik/Administrator Klinik
+	- SIM-Klinik/Dokter
+
+Contact your administrator to request access if necessary. 
+2026-11-25 07:15:39,554 491 INFO sim_klinik_test werkzeug: 127.0.0.1 - - [25/Nov/2026 07:15:39] "POST /json/2/klinik.rekam.medis/search_read HTTP/1.1" 403 - 7 0.008 0.063
+2026-11-25 07:15:39,572 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 283, model: account.move 
+2026-11-25 07:15:39,582 491 WARNING sim_klinik_test odoo.http: You are not allowed to access 'Journal Entry' (account.move) records.
+
+This operation is allowed for the following groups:
+	- Accounting/Administrator
+	- Accounting/Invoicing
+	- Sales/User: Own Documents Only
+	- Role / Portal
+	- Show Accounting Features - Readonly
+
+Contact your administrator to request access if necessary. 
+2026-11-25 07:15:39,583 491 INFO sim_klinik_test werkzeug: 127.0.0.1 - - [25/Nov/2026 07:15:39] "POST /json/2/account.move/search_read HTTP/1.1" 403 - 4 0.004 0.019
+2026-11-25 07:15:39,595 491 INFO sim_klinik_test odoo.addons.base.models.ir_attachment: filestore gc 2 checked, 2 removed 
+2026-11-25 07:15:39,925 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <pendaftaran1@sehatsentosa.test> to <pendaftaran1@sehatsentosa.test> 
+2026-11-25 07:15:40,172 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <dokter1@sehatsentosa.test> to <dokter1@sehatsentosa.test> 
+2026-11-25 07:15:40,421 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <dokter2@sehatsentosa.test> to <dokter2@sehatsentosa.test> 
+2026-11-25 07:15:40,686 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <farmasi1@sehatsentosa.test> to <farmasi1@sehatsentosa.test> 
+2026-11-25 07:15:40,980 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <kasir1@sehatsentosa.test> to <kasir1@sehatsentosa.test> 
+2026-11-25 07:15:41,241 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <admin.klinik@sehatsentosa.test> to <admin.klinik@sehatsentosa.test> 
+2026-11-25 07:15:41,257 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_laporan_keamanan_sesi: Starting TestLaporanKeamananSesi.test_tc12_laporan_kunjungan_stok_akhir_dan_transaksi_selisih_nol ... 
+2026-11-25 07:15:43,562 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <pendaftaran2@sehatsentosa.test> to <pendaftaran2@sehatsentosa.test> 
+2026-11-25 07:15:44,282 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <dokter3@sehatsentosa.test> to <dokter3@sehatsentosa.test> 
+2026-11-25 07:15:44,554 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <dokter4@sehatsentosa.test> to <dokter4@sehatsentosa.test> 
+2026-11-25 07:16:03,548 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_laporan_keamanan_sesi: Starting TestLaporanKeamananSesi.test_tc13_keamanan_akses_data_petugas_pendaftaran_ditolak_rekam_medis_resep_dan_tagihan ... 
+2026-11-25 07:16:04,058 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: write, uid: 285, model: klinik.jadwal.dokter 
+2026-11-25 07:16:04,070 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: unlink, uid: 285, model: klinik.jadwal.dokter 
+2026-11-25 07:16:04,254 491 INFO sim_klinik_test odoo.models.unlink: User #285 deleted mail.message records with IDs: [9470] 
+2026-11-25 07:16:04,257 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: unlink, uid: 285, model: klinik.kunjungan 
+2026-11-25 07:16:05,645 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 285, model: klinik.rekam.medis 
+2026-11-25 07:16:05,660 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 285, model: klinik.rekam.medis 
+2026-11-25 07:16:05,668 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 285, model: klinik.rekam.medis 
+2026-11-25 07:16:05,675 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 285, model: klinik.rekam.medis 
+2026-11-25 07:16:05,683 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 285, model: klinik.resep 
+2026-11-25 07:16:05,692 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 285, model: klinik.resep 
+2026-11-25 07:16:05,721 491 INFO sim_klinik_test odoo.models.unlink: User #285 deleted mail.message records with IDs: [9472] 
+2026-11-25 07:16:05,728 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: unlink, uid: 285, model: klinik.resep 
+2026-11-25 07:16:05,738 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 285, model: account.move 
+2026-11-25 07:16:05,747 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 285, model: account.move 
+2026-11-25 07:16:05,754 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 285, model: account.move 
+2026-11-25 07:16:05,761 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 285, model: account.move 
+2026-11-25 07:16:05,770 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_laporan_keamanan_sesi: Starting TestLaporanKeamananSesi.test_tc14_keamanan_akses_data_farmasi_kasir_dan_record_rule_dokter ... 
+2026-11-25 07:16:06,470 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 288, model: klinik.rekam.medis 
+2026-11-25 07:16:06,486 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 288, model: klinik.rekam.medis 
+2026-11-25 07:16:06,495 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 288, model: klinik.rekam.medis 
+2026-11-25 07:16:06,509 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: write, uid: 289, model: stock.quant 
+2026-11-25 07:16:06,528 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: unlink, uid: 289, model: stock.quant 
+2026-11-25 07:16:06,541 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: create, uid: 289, model: stock.quant 
+2026-11-25 07:16:06,551 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: read, uid: 289, model: klinik.rekam.medis 
+2026-11-25 07:16:06,585 491 INFO sim_klinik_test odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: read on record ids: [882], uid: 287, model: klinik.rekam.medis 
+2026-11-25 07:16:06,612 491 INFO sim_klinik_test odoo.addons.base.models.ir_rule: Access Denied by record rules for operation: read on record ids: [882], uid: 287, model: klinik.rekam.medis 
+2026-11-25 07:16:06,671 491 INFO sim_klinik_test odoo.models.unlink: User #286 deleted mail.message records with IDs: [9489] 
+2026-11-25 07:16:06,676 491 INFO sim_klinik_test odoo.addons.base.models.ir_model: Access Denied by ACLs for operation: unlink, uid: 286, model: klinik.rekam.medis 
+2026-11-25 07:16:06,690 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_laporan_keamanan_sesi: Starting TestLaporanKeamananSesi.test_tc15_keamanan_sesi_idle_timeout_30_menit_oca ... 
+2026-11-25 07:16:06,738 491 INFO sim_klinik_test odoo.addons.base.models.ir_attachment: filestore gc 9 checked, 9 removed 
+2026-11-25 07:16:09,025 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <farmasi_uji_tagihan> to <f.f@example.com> 
+2026-11-25 07:16:09,322 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <kasir_uji_tagihan> to <k.k@example.com> 
+2026-11-25 07:16:09,336 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_penagihan_integrasi: Starting TestPenagihanIntegrasi.test_tc09_tagihan_pasien_non_member ... 
+2026-11-25 07:16:10,201 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_penagihan_integrasi: Starting TestPenagihanIntegrasi.test_tc10_tagihan_pasien_member_diskon_10_persen ... 
+2026-11-25 07:16:11,036 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_penagihan_integrasi: Starting TestPenagihanIntegrasi.test_tc11_integrasi_alur_penuh_pendaftaran_rekam_medis_resep_stok_tagihan_pembayaran ... 
+2026-11-25 07:16:16,463 491 INFO sim_klinik_test odoo.addons.base.models.ir_attachment: filestore gc 6 checked, 6 removed 
+2026-11-25 07:16:16,694 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_pendaftaran_kunjungan: Starting TestPendaftaranKunjungan.test_tc01_pendaftaran_pasien_baru_dan_kunjungan ... 
+2026-11-25 07:16:16,803 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_pendaftaran_kunjungan: Starting TestPendaftaranKunjungan.test_tc03_riwayat_kunjungan_terurut_terbaru ... 
+2026-11-25 07:16:16,935 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_pendaftaran_kunjungan: Starting TestPendaftaranKunjungan.test_validasi_jadwal_kuota_dan_isian_wajib ... 
+2026-11-25 07:16:17,112 491 INFO sim_klinik_test odoo.addons.base.models.ir_attachment: filestore gc 1 checked, 1 removed 
+2026-11-25 07:16:17,683 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <dokter_uji_rm> to <d.d@example.com> 
+2026-11-25 07:16:18,019 491 INFO sim_klinik_test odoo.addons.auth_signup.models.res_users: Signup email sent for user <admin_uji_rm> to <a.a@example.com> 
+2026-11-25 07:16:18,034 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_rekam_medis: Starting TestRekamMedis.test_tc04_unggah_berkas_rekam_medis_4_9_mb_berhasil ... 
+2026-11-25 07:16:18,201 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_rekam_medis: Starting TestRekamMedis.test_tc05_unggah_berkas_5_1_mb_ditolak_pesan_jelas ... 
+2026-11-25 07:16:18,379 491 INFO sim_klinik_test odoo.addons.sim_klinik.tests.test_rekam_medis: Starting TestRekamMedis.test_tc17_validasi_isian_wajib_dan_kunci_status_rekam_medis ... 
+2026-11-25 07:16:18,626 491 INFO sim_klinik_test odoo.addons.base.models.ir_attachment: filestore gc 5 checked, 5 removed 
+2026-11-25 07:16:18,628 491 INFO sim_klinik_test odoo.service.server: 19 post-tests in 47.14s, 12778 queries 
+2026-11-25 07:16:18,628 491 INFO sim_klinik_test odoo.tests.stats: sim_klinik: 31 tests 42.71s 12530 queries 
+2026-11-25 07:16:18,629 491 INFO sim_klinik_test odoo.tests.result: 0 failed, 0 error(s) of 19 tests when loading database 'sim_klinik_test' 
+2026-11-25 07:16:18,629 491 INFO sim_klinik_test odoo.service.server: Initiating shutdown 
+2026-11-25 07:16:18,629 491 INFO sim_klinik_test odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-11-25 07:16:18,730 491 INFO sim_klinik_test odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  

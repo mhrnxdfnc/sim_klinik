@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_sim_klinik" model="ir.module.category">
+        <field name="name">SIM-Klinik</field>
+        <field name="description">Manajemen Hak Akses Klinik Sehat Sentosa</field>
+        <field name="sequence">15</field>
+    </record>
+
+    <record id="res_groups_privilege_sim_klinik" model="res.groups.privilege">
+        <field name="name">SIM-Klinik</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="module_category_sim_klinik"/>
+    </record>
+
+    <!-- 1. Petugas Pendaftaran: pasien C/R/U, kunjungan C/R/U, jadwal R. TIDAK boleh akses rekam medis, resep, tagihan -->
+    <record id="group_klinik_pendaftaran" model="res.groups">
+        <field name="name">Petugas Pendaftaran</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_sim_klinik"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- 2. Dokter: pasien R, kunjungan R/U status, rekam medis C/R/U hanya untuk kunjungannya sendiri, resep C/R/U -->
+    <record id="group_klinik_dokter" model="res.groups">
+        <field name="name">Dokter</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_sim_klinik"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- 3. Farmasi: resep R + serahkan obat, stok R/W lewat Inventory, TIDAK boleh mengubah diagnosa/rekam medis -->
+    <record id="group_klinik_farmasi" model="res.groups">
+        <field name="name">Farmasi</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_sim_klinik"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('stock.group_stock_user'))]"/>
+    </record>
+
+    <!-- 4. Kasir: kunjungan R, tagihan C/R/U/pembayaran, TIDAK boleh mengubah stok dan rekam medis -->
+    <record id="group_klinik_kasir" model="res.groups">
+        <field name="name">Kasir</field>
+        <field name="sequence">40</field>
+        <field name="privilege_id" ref="res_groups_privilege_sim_klinik"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('account.group_account_invoice'))]"/>
+    </record>
+
+    <!-- 5. Administrator Klinik: semua -->
+    <record id="group_klinik_admin" model="res.groups">
+        <field name="name">Administrator Klinik</field>
+        <field name="sequence">50</field>
+        <field name="privilege_id" ref="res_groups_privilege_sim_klinik"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_partner_manager')), (4, ref('group_klinik_pendaftaran')), (4, ref('group_klinik_dokter')), (4, ref('group_klinik_farmasi')), (4, ref('group_klinik_kasir')), (4, ref('stock.group_stock_manager')), (4, ref('account.group_account_manager'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Record Rules (KNF-01 / TC-13 & TC-14) -->
+    <!-- 1. Dokter hanya boleh C/R/U Rekam Medis untuk kunjungannya sendiri (atau jika dokter belum ditautkan ke user_id tertentu) -->
+    <record id="rule_klinik_rekam_medis_dokter_own" model="ir.rule">
+        <field name="name">Rekam Medis: Dokter hanya untuk kunjungannya sendiri (C/R/U)</field>
+        <field name="model_id" ref="model_klinik_rekam_medis"/>
+        <field name="domain_force">['|', '|', ('dokter_id.user_id', '=', user.id), ('dokter_id.work_email', '=', user.login), ('dokter_id.user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('group_klinik_dokter'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- 2. Administrator Klinik memiliki akses penuh ke seluruh Rekam Medis -->
+    <record id="rule_klinik_rekam_medis_admin_all" model="ir.rule">
+        <field name="name">Rekam Medis: Administrator Klinik akses semua (C/R/U/D)</field>
+        <field name="model_id" ref="model_klinik_rekam_medis"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_klinik_admin'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- 3. Berkas Rekam Medis: Dokter hanya untuk kunjungannya sendiri -->
+    <record id="rule_klinik_rekam_medis_berkas_dokter_own" model="ir.rule">
+        <field name="name">Berkas Rekam Medis: Dokter hanya untuk kunjungannya sendiri</field>
+        <field name="model_id" ref="model_klinik_rekam_medis_berkas"/>
+        <field name="domain_force">['|', '|', ('rekam_medis_id.dokter_id.user_id', '=', user.id), ('rekam_medis_id.dokter_id.work_email', '=', user.login), ('rekam_medis_id.dokter_id.user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('group_klinik_dokter'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_klinik_rekam_medis_berkas_admin_all" model="ir.rule">
+        <field name="name">Berkas Rekam Medis: Administrator akses semua</field>
+        <field name="model_id" ref="model_klinik_rekam_medis_berkas"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_klinik_admin'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

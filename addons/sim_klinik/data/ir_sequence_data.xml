@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_sim_klinik_pasien_rm" model="ir.sequence">
+            <field name="name">Nomor Rekam Medis Pasien SIM-Klinik</field>
+            <field name="code">sim_klinik.pasien.rm</field>
+            <field name="prefix">RM-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_sim_klinik_pasien_member" model="ir.sequence">
+            <field name="name">Nomor Member Pasien SIM-Klinik</field>
+            <field name="code">sim_klinik.pasien.member</field>
+            <field name="prefix">MBR-</field>
+            <field name="padding">3</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_sim_klinik_kunjungan" model="ir.sequence">
+            <field name="name">Nomor Kunjungan SIM-Klinik</field>
+            <field name="code">sim_klinik.kunjungan</field>
+            <field name="prefix">KJ-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_sim_klinik_resep" model="ir.sequence">
+            <field name="name">Nomor Resep SIM-Klinik</field>
+            <field name="code">sim_klinik.resep</field>
+            <field name="prefix">RSP-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Batas maksimal ukuran unggah berkas rekam medis (MB) - KF-03 -->
+        <record id="config_param_sim_klinik_max_upload_mb" model="ir.config_parameter">
+            <field name="key">sim_klinik.max_upload_mb</field>
+            <field name="value">5</field>
+        </record>
+
+        <!-- Batas waktu tidak aktif sesi (detik), default produksi 1800 detik (30 menit) - KNF-02 -->
+        <record id="config_param_sim_klinik_session_idle_timeout" model="ir.config_parameter">
+            <field name="key">sim_klinik.session_idle_timeout_seconds</field>
+            <field name="value">1800</field>
+        </record>
+    </data>
+    <data noupdate="0">
+        <!-- Set parameter OCA auth_session_timeout ke 1800 detik (30 menit) - KNF-02 / TC-15 -->
+        <function model="ir.config_parameter" name="set_param">
+            <value>inactive_session_time_out_delay</value>
+            <value>1800</value>
+        </function>
+        <function model="ir.config_parameter" name="set_param">
+            <value>sim_klinik.session_idle_timeout_seconds</value>
+            <value>1800</value>
+        </function>
+    </data>
+</odoo>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_klinik_jadwal_dokter_list" model="ir.ui.view">
+        <field name="name">klinik.jadwal.dokter.list</field>
+        <field name="model">klinik.jadwal.dokter</field>
+        <field name="arch" type="xml">
+            <list string="Jadwal Dokter">
+                <field name="kode_dokter"/>
+                <field name="dokter_id"/>
+                <field name="spesialis"/>
+                <field name="hari"/>
+                <field name="jam_mulai" widget="float_time"/>
+                <field name="jam_selesai" widget="float_time"/>
+                <field name="kuota_antrean"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_klinik_jadwal_dokter_form" model="ir.ui.view">
+        <field name="name">klinik.jadwal.dokter.form</field>
+        <field name="model">klinik.jadwal.dokter</field>
+        <field name="arch" type="xml">
+            <form string="Jadwal Praktik Dokter">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="dokter_id"/>
+                            <field name="kode_dokter"/>
+                            <field name="spesialis"/>
+                        </group>
+                        <group>
+                            <field name="hari"/>
+                            <field name="jam_mulai" widget="float_time"/>
+                            <field name="jam_selesai" widget="float_time"/>
+                            <field name="kuota_antrean"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_klinik_jadwal_dokter_search" model="ir.ui.view">
+        <field name="name">klinik.jadwal.dokter.search</field>
+        <field name="model">klinik.jadwal.dokter</field>
+        <field name="arch" type="xml">
+            <search string="Cari Jadwal Dokter">
+                <field name="dokter_id"/>
+                <field name="kode_dokter"/>
+                <field name="hari"/>
+                <group>
+                    <filter string="Dokter" name="group_dokter" context="{'group_by': 'dokter_id'}"/>
+                    <filter string="Hari" name="group_hari" context="{'group_by': 'hari'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_klinik_jadwal_dokter" model="ir.actions.act_window">
+        <field name="name">Jadwal Dokter</field>
+        <field name="res_model">klinik.jadwal.dokter</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_klinik_jadwal_dokter_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tambahkan Jadwal Praktik Dokter
+            </p>
+            <p>
+                Tentukan hari praktik, jam mulai/selesai, dan kuota antrean harian per dokter.
+            </p>
+        </field>
+    </record>
+</odoo>

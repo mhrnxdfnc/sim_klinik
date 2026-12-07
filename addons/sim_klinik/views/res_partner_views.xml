@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Form res.partner untuk menambahkan field Pasien dan tab Riwayat Kunjungan -->
+    <record id="view_partner_form_sim_klinik" model="ir.ui.view">
+        <field name="name">res.partner.form.sim.klinik</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="is_pasien"/>
+                <field name="ref" string="No. RM" invisible="not is_pasien" readonly="1"/>
+                <field name="jenis_kelamin" invisible="not is_pasien"/>
+                <field name="tgl_lahir" invisible="not is_pasien"/>
+                <field name="alergi" invisible="not is_pasien"/>
+                <field name="is_member" invisible="not is_pasien"/>
+                <field name="no_member" invisible="not is_pasien or not is_member"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Riwayat Kunjungan" name="riwayat_kunjungan" invisible="not is_pasien">
+                    <field name="kunjungan_ids" readonly="1">
+                        <list string="Riwayat Kunjungan" default_order="tanggal desc, jam_daftar desc, id desc">
+                            <field name="name" string="No. Kunjungan"/>
+                            <field name="tanggal"/>
+                            <field name="jam_daftar"/>
+                            <field name="nomor_antrean"/>
+                            <field name="dokter_id"/>
+                            <field name="layanan_id"/>
+                            <field name="state" widget="badge"
+                                   decoration-info="state == 'menunggu'"
+                                   decoration-warning="state == 'diperiksa'"
+                                   decoration-success="state == 'selesai'"
+                                   decoration-danger="state == 'dibatalkan'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- List View khusus Pasien Klinik -->
+    <record id="view_klinik_pasien_list" model="ir.ui.view">
+        <field name="name">res.partner.pasien.list</field>
+        <field name="model">res.partner</field>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <list string="Data Pasien">
+                <field name="ref" string="No. RM"/>
+                <field name="name" string="Nama Pasien"/>
+                <field name="jenis_kelamin"/>
+                <field name="tgl_lahir"/>
+                <field name="phone" string="Telepon"/>
+                <field name="alergi"/>
+                <field name="is_member" string="Member"/>
+                <field name="no_member"/>
+                <field name="kunjungan_count" string="Jml Kunjungan"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View khusus Pasien Klinik -->
+    <record id="view_klinik_pasien_search" model="ir.ui.view">
+        <field name="name">res.partner.pasien.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="Cari Pasien">
+                <field name="name" string="Nama / No. RM / Telepon"
+                       filter_domain="['|', '|', ('name', 'ilike', self), ('ref', 'ilike', self), ('phone', 'ilike', self)]"/>
+                <field name="ref" string="No. RM"/>
+                <field name="no_member" string="Nomor Member"/>
+                <filter string="Pasien Member" name="filter_member" domain="[('is_member', '=', True)]"/>
+                <filter string="Pasien Non-Member" name="filter_non_member" domain="[('is_member', '=', False)]"/>
+                <group>
+                    <filter string="Jenis Kelamin" name="group_jk" context="{'group_by': 'jenis_kelamin'}"/>
+                    <filter string="Status Member" name="group_member" context="{'group_by': 'is_member'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Menu Pasien -->
+    <record id="action_klinik_pasien" model="ir.actions.act_window">
+        <field name="name">Pasien</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="domain">[('is_pasien', '=', True)]</field>
+        <field name="context">{'default_is_pasien': True}</field>
+        <field name="search_view_id" ref="view_klinik_pasien_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_klinik_pasien_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('base.view_partner_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Daftarkan Pasien Baru
+            </p>
+            <p>
+                Nomor Rekam Medis (format RM-00001) akan dibuat secara otomatis saat data pasien disimpan.
+            </p>
+        </field>
+    </record>
+</odoo>

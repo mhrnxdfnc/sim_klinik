@@ -1,0 +1,21 @@
+name,default_code,list_price,standard_price
+Paracetamol 500 mg,OB01,1000,400
+Amoxicillin 500 mg,OB02,2500,1200
+Ibuprofen 400 mg,OB03,1500,600
+Cetirizine 10 mg,OB04,1500,500
+Antasida DOEN,OB05,800,300
+Omeprazole 20 mg,OB06,3000,1400
+Oralit (ORS),OB07,3000,1500
+Vitamin C 500 mg,OB08,1200,500
+Loratadine 10 mg,OB09,1800,700
+Ambroxol 30 mg,OB10,1200,450
+Salbutamol 2 mg,OB11,1000,350
+Metformin 500 mg,OB12,1500,600
+Amlodipine 5 mg,OB13,2000,800
+Captopril 25 mg,OB14,1200,450
+"Dexamethasone 0,5 mg",OB15,800,250
+Chlorpheniramine 4 mg,OB16,500,150
+Povidone Iodine 10% 30 ml,OB17,12000,7000
+Asam Mefenamat 500 mg,OB18,1800,700
+Ranitidine 150 mg,OB19,1000,400
+Multivitamin Anak,OB20,25000,15000

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Form account.move (Customer Invoice) untuk menampilkan info Kunjungan Klinik -->
+    <record id="view_move_form_sim_klinik" model="ir.ui.view">
+        <field name="name">account.move.form.sim.klinik</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="kunjungan_id" readonly="1" invisible="not kunjungan_id"/>
+                <field name="no_rm" invisible="not kunjungan_id"/>
+                <field name="dokter_klinik_id" invisible="not kunjungan_id"/>
+                <field name="is_member_klinik" invisible="not kunjungan_id"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Ringkasan Klinik" name="ringkasan_klinik" invisible="not kunjungan_id">
+                    <group>
+                        <group string="Rincian Komponen Tagihan Klinik">
+                            <field name="subtotal_layanan"/>
+                            <field name="subtotal_obat"/>
+                            <field name="diskon_member"/>
+                            <field name="jumlah_item_resep"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- List View Tagihan Klinik -->
+    <record id="view_klinik_tagihan_list" model="ir.ui.view">
+        <field name="name">account.move.klinik.list</field>
+        <field name="model">account.move</field>
+        <field name="priority" eval="30"/>
+        <field name="arch" type="xml">
+            <list string="Daftar Tagihan Pasien Klinik" default_order="invoice_date desc, id desc">
+                <field name="name" string="No. Tagihan"/>
+                <field name="invoice_date" string="Tanggal Tagihan"/>
+                <field name="kunjungan_id"/>
+                <field name="no_rm"/>
+                <field name="partner_id" string="Pasien"/>
+                <field name="is_member_klinik" string="Member"/>
+                <field name="subtotal_layanan"/>
+                <field name="subtotal_obat"/>
+                <field name="diskon_member"/>
+                <field name="amount_total" string="Total Tagihan"/>
+                <field name="jumlah_item_resep" string="Jml Item Resep"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'posted'"
+                       decoration-danger="state == 'cancel'"/>
+                <field name="payment_state" widget="badge"
+                       decoration-danger="payment_state == 'not_paid'"
+                       decoration-warning="payment_state in ('partial', 'in_payment')"
+                       decoration-success="payment_state in ('paid', 'reversed')"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action Menu Tagihan & Pembayaran Klinik -->
+    <record id="action_klinik_tagihan" model="ir.actions.act_window">
+        <field name="name">Tagihan &amp; Pembayaran</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('kunjungan_id', '!=', False)]</field>
+        <field name="context">{'default_move_type': 'out_invoice'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_klinik_tagihan_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('account.view_move_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum Ada Tagihan Kunjungan Klinik
+            </p>
+            <p>
+                Gunakan tombol "Buat Tagihan" pada form Kunjungan yang sudah berstatus "Selesai" untuk menerbitkan tagihan layanan &amp; obat secara otomatis.
+            </p>
+        </field>
+    </record>
+</odoo>

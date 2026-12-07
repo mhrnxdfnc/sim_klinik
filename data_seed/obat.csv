@@ -1,0 +1,21 @@
+kode,nama,satuan,harga_jual,harga_pokok,stok_awal,stok_minimal
+OB01,Paracetamol 500 mg,tablet,1000,400,500,100
+OB02,Amoxicillin 500 mg,kapsul,2500,1200,300,60
+OB03,Ibuprofen 400 mg,tablet,1500,600,250,50
+OB04,Cetirizine 10 mg,tablet,1500,500,200,40
+OB05,Antasida DOEN,tablet,800,300,400,80
+OB06,Omeprazole 20 mg,kapsul,3000,1400,200,40
+OB07,Oralit (ORS),sachet,3000,1500,150,30
+OB08,Vitamin C 500 mg,tablet,1200,500,300,60
+OB09,Loratadine 10 mg,tablet,1800,700,180,40
+OB10,Ambroxol 30 mg,tablet,1200,450,250,50
+OB11,Salbutamol 2 mg,tablet,1000,350,12,10
+OB12,Metformin 500 mg,tablet,1500,600,250,50
+OB13,Amlodipine 5 mg,tablet,2000,800,220,40
+OB14,Captopril 25 mg,tablet,1200,450,200,40
+OB15,"Dexamethasone 0,5 mg",tablet,800,250,300,50
+OB16,Chlorpheniramine 4 mg,tablet,500,150,400,80
+OB17,Povidone Iodine 10% 30 ml,botol,12000,7000,60,10
+OB18,Asam Mefenamat 500 mg,tablet,1800,700,220,40
+OB19,Ranitidine 150 mg,tablet,1000,400,150,30
+OB20,Multivitamin Anak,botol,25000,15000,40,8

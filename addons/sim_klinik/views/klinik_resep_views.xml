@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Form product.template untuk menambahkan field Obat Klinik -->
+    <record id="view_product_template_form_sim_klinik" model="ir.ui.view">
+        <field name="name">product.template.form.sim.klinik</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="is_obat"/>
+                <field name="satuan_klinik" invisible="not is_obat" placeholder="Contoh: tablet, kapsul, botol"/>
+                <field name="stok_minimal" invisible="not is_storable"/>
+                <field name="is_stok_minimum" invisible="1"/>
+                <field name="status_stok_label" invisible="not is_storable" widget="badge"
+                       decoration-danger="is_stok_minimum"
+                       decoration-success="not is_stok_minimum"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- List View Daftar Obat dengan Peringatan Stok Minimum -->
+    <record id="view_klinik_obat_list" model="ir.ui.view">
+        <field name="name">product.product.obat.klinik.list</field>
+        <field name="model">product.product</field>
+        <field name="priority" eval="25"/>
+        <field name="arch" type="xml">
+            <list string="Daftar Obat &amp; Stok Klinik"
+                  decoration-danger="is_stok_minimum"
+                  decoration-bf="is_stok_minimum">
+                <field name="default_code" string="Kode Obat"/>
+                <field name="name" string="Nama Obat"/>
+                <field name="satuan_klinik" string="Satuan"/>
+                <field name="list_price" string="Harga Jual"/>
+                <field name="standard_price" string="Harga Pokok"/>
+                <field name="qty_available" string="Stok Tersedia"/>
+                <field name="stok_minimal" string="Stok Minimal"/>
+                <field name="is_stok_minimum" column_invisible="True"/>
+                <field name="status_stok_label" string="Peringatan Stok" widget="badge"
+                       decoration-danger="is_stok_minimum"
+                       decoration-success="not is_stok_minimum"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action Daftar Obat & Stok -->
+    <record id="action_klinik_obat" model="ir.actions.act_window">
+        <field name="name">Daftar Obat &amp; Stok</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="domain">[('is_storable', '=', True)]</field>
+        <field name="context">{'default_is_obat': True, 'default_type': 'consu', 'default_is_storable': True}</field>
+        <field name="view_id" ref="view_klinik_obat_list"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tambahkan Produk Obat Klinik
+            </p>
+            <p>
+                Obat disimpan sebagai produk storable (is_storable=True) di gudang WH/Stock dengan pemantauan batas stok minimal.
+            </p>
+        </field>
+    </record>
+
+    <!-- List View Resep Obat -->
+    <record id="view_klinik_resep_list" model="ir.ui.view">
+        <field name="name">klinik.resep.list</field>
+        <field name="model">klinik.resep</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Resep Farmasi" default_order="tanggal desc, id desc">
+                <field name="name"/>
+                <field name="tanggal"/>
+                <field name="kunjungan_id"/>
+                <field name="no_rm"/>
+                <field name="pasien_id"/>
+                <field name="dokter_id"/>
+                <field name="total_obat"/>
+                <field name="picking_id"/>
+                <field name="state" widget="badge"
+                       decoration-muted="state == 'draft'"
+                       decoration-info="state == 'diajukan'"
+                       decoration-success="state == 'diserahkan'"
+                       decoration-danger="state == 'dibatalkan'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View Resep Obat -->
+    <record id="view_klinik_resep_form" model="ir.ui.view">
+        <field name="name">klinik.resep.form</field>
+        <field name="model">klinik.resep</field>
+        <field name="arch" type="xml">
+            <form string="Resep Obat Klinik">
+                <header>
+                    <button name="action_ajukan" string="Ajukan ke Farmasi" type="object"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_serahkan_obat" string="Serahkan Obat" type="object"
+                            class="oe_highlight"
+                            groups="sim_klinik.group_klinik_farmasi,sim_klinik.group_klinik_admin,base.group_system"
+                            invisible="state not in ('draft', 'diajukan')"/>
+                    <button name="action_batal" string="Batalkan" type="object"
+                            invisible="state in ('diserahkan', 'dibatalkan')"/>
+                    <button name="action_set_draft" string="Reset ke Draft" type="object"
+                            invisible="state != 'dibatalkan'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,diajukan,diserahkan"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Kunjungan &amp; Pasien">
+                            <field name="kunjungan_id" readonly="state == 'diserahkan'"/>
+                            <field name="rekam_medis_id"/>
+                            <field name="pasien_id"/>
+                            <field name="no_rm"/>
+                        </group>
+                        <group string="Dokter &amp; Pengeluaran Stok">
+                            <field name="dokter_id" readonly="state == 'diserahkan'"/>
+                            <field name="tanggal"/>
+                            <field name="picking_id"/>
+                            <field name="total_obat"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Daftar Item Obat" name="item_obat">
+                            <field name="line_ids" readonly="state == 'diserahkan'">
+                                <list string="Item Resep Obat" editable="bottom">
+                                    <field name="product_id" domain="[('is_storable', '=', True)]"/>
+                                    <field name="kode_obat"/>
+                                    <field name="jumlah"/>
+                                    <field name="satuan"/>
+                                    <field name="aturan_pakai"/>
+                                    <field name="stok_tersedia"/>
+                                    <field name="harga_satuan"/>
+                                    <field name="subtotal" sum="Total Obat"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Catatan Farmasi" name="catatan_farmasi">
+                            <field name="catatan" readonly="state == 'diserahkan'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View Resep Obat -->
+    <record id="view_klinik_resep_search" model="ir.ui.view">
+        <field name="name">klinik.resep.search</field>
+        <field name="model">klinik.resep</field>
+        <field name="arch" type="xml">
+            <search string="Cari Resep Obat">
+                <field name="name"/>
+                <field name="kunjungan_id"/>
+                <field name="pasien_id"/>
+                <field name="no_rm"/>
+                <field name="dokter_id"/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Diajukan" name="filter_diajukan" domain="[('state', '=', 'diajukan')]"/>
+                <filter string="Diserahkan" name="filter_diserahkan" domain="[('state', '=', 'diserahkan')]"/>
+                <group>
+                    <filter string="Dokter" name="group_dokter" context="{'group_by': 'dokter_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Tanggal" name="group_tanggal" context="{'group_by': 'tanggal'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Resep Farmasi -->
+    <record id="action_klinik_resep" model="ir.actions.act_window">
+        <field name="name">Resep Farmasi</field>
+        <field name="res_model">klinik.resep</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_klinik_resep_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Buat Resep Obat Baru
+            </p>
+            <p>
+                Klik tombol "Serahkan Obat" untuk memvalidasi kecukupan stok seluruh item dan membuat pengeluaran stok (stock.picking) otomatis.
+            </p>
+        </field>
+    </record>
+</odoo>

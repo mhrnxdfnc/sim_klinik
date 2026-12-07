@@ -1,0 +1,65 @@
+laporan,kode_item,keterangan,nilai_ekspektasi,nilai_aktual_sistem,selisih,status
+Laporan Kunjungan,TOTAL_KUNJUNGAN,Jumlah Kunjungan (Seed),38,38,0,COCOK
+Laporan Transaksi,JUMLAH_TAGIHAN,Jumlah Tagihan Kunjungan,38,38,0,COCOK
+Laporan Transaksi,SUBTOTAL_LAYANAN,Total Subtotal Layanan (Rp),2255000,2255000,0,COCOK
+Laporan Transaksi,SUBTOTAL_OBAT,Total Subtotal Obat (Rp),718100,718100,0,COCOK
+Laporan Transaksi,DISKON_MEMBER,Total Diskon Member (Rp),39580,39580,0,COCOK
+Laporan Transaksi,TOTAL_PENDAPATAN,Total Pendapatan Bersih (Rp),2933520,2933520,0,COCOK
+Laporan Stok Obat,OB01,Stok Akhir OB01 (Stok Awal 500),480,480,0,COCOK
+Laporan Stok Obat,OB02,Stok Akhir OB02 (Stok Awal 300),225,225,0,COCOK
+Laporan Stok Obat,OB03,Stok Akhir OB03 (Stok Awal 250),156,156,0,COCOK
+Laporan Stok Obat,OB04,Stok Akhir OB04 (Stok Awal 200),200,200,0,COCOK
+Laporan Stok Obat,OB05,Stok Akhir OB05 (Stok Awal 400),382,382,0,COCOK
+Laporan Stok Obat,OB06,Stok Akhir OB06 (Stok Awal 200),200,200,0,COCOK
+Laporan Stok Obat,OB07,Stok Akhir OB07 (Stok Awal 150),150,150,0,COCOK
+Laporan Stok Obat,OB08,Stok Akhir OB08 (Stok Awal 300),210,210,0,COCOK
+Laporan Stok Obat,OB09,Stok Akhir OB09 (Stok Awal 180),180,180,0,COCOK
+Laporan Stok Obat,OB10,Stok Akhir OB10 (Stok Awal 250),245,245,0,COCOK
+Laporan Stok Obat,OB11,Stok Akhir OB11 (Stok Awal 12),12,12,0,COCOK
+Laporan Stok Obat,OB12,Stok Akhir OB12 (Stok Awal 250),250,250,0,COCOK
+Laporan Stok Obat,OB13,Stok Akhir OB13 (Stok Awal 220),186,186,0,COCOK
+Laporan Stok Obat,OB14,Stok Akhir OB14 (Stok Awal 200),174,174,0,COCOK
+Laporan Stok Obat,OB15,Stok Akhir OB15 (Stok Awal 300),300,300,0,COCOK
+Laporan Stok Obat,OB16,Stok Akhir OB16 (Stok Awal 400),382,382,0,COCOK
+Laporan Stok Obat,OB17,Stok Akhir OB17 (Stok Awal 60),60,60,0,COCOK
+Laporan Stok Obat,OB18,Stok Akhir OB18 (Stok Awal 220),220,220,0,COCOK
+Laporan Stok Obat,OB19,Stok Akhir OB19 (Stok Awal 150),142,142,0,COCOK
+Laporan Stok Obat,OB20,Stok Akhir OB20 (Stok Awal 40),35,35,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0001,"Tagihan KJ-0001 (Member: Tidak, Diskon: Rp0)",30000,30000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0002,"Tagihan KJ-0002 (Member: Tidak, Diskon: Rp0)",25000,25000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0003,"Tagihan KJ-0003 (Member: Tidak, Diskon: Rp0)",75000,75000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0004,"Tagihan KJ-0004 (Member: Ya, Diskon: Rp3000)",27000,27000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0005,"Tagihan KJ-0005 (Member: Ya, Diskon: Rp13000)",117000,117000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0006,"Tagihan KJ-0006 (Member: Tidak, Diskon: Rp0)",30000,30000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0007,"Tagihan KJ-0007 (Member: Ya, Diskon: Rp3000)",27000,27000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0008,"Tagihan KJ-0008 (Member: Tidak, Diskon: Rp0)",129000,129000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0009,"Tagihan KJ-0009 (Member: Tidak, Diskon: Rp0)",25000,25000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0010,"Tagihan KJ-0010 (Member: Tidak, Diskon: Rp0)",30000,30000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0011,"Tagihan KJ-0011 (Member: Tidak, Diskon: Rp0)",141500,141500,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0012,"Tagihan KJ-0012 (Member: Tidak, Diskon: Rp0)",75000,75000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0013,"Tagihan KJ-0013 (Member: Tidak, Diskon: Rp0)",140500,140500,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0014,"Tagihan KJ-0014 (Member: Tidak, Diskon: Rp0)",118200,118200,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0015,"Tagihan KJ-0015 (Member: Tidak, Diskon: Rp0)",90000,90000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0016,"Tagihan KJ-0016 (Member: Tidak, Diskon: Rp0)",25000,25000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0017,"Tagihan KJ-0017 (Member: Ya, Diskon: Rp11280)",101520,101520,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0018,"Tagihan KJ-0018 (Member: Tidak, Diskon: Rp0)",25000,25000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0019,"Tagihan KJ-0019 (Member: Tidak, Diskon: Rp0)",121400,121400,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0020,"Tagihan KJ-0020 (Member: Tidak, Diskon: Rp0)",141000,141000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0021,"Tagihan KJ-0021 (Member: Tidak, Diskon: Rp0)",25000,25000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0022,"Tagihan KJ-0022 (Member: Tidak, Diskon: Rp0)",84000,84000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0023,"Tagihan KJ-0023 (Member: Tidak, Diskon: Rp0)",129000,129000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0024,"Tagihan KJ-0024 (Member: Tidak, Diskon: Rp0)",75000,75000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0025,"Tagihan KJ-0025 (Member: Ya, Diskon: Rp9300)",83700,83700,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0026,"Tagihan KJ-0026 (Member: Tidak, Diskon: Rp0)",142500,142500,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0027,"Tagihan KJ-0027 (Member: Tidak, Diskon: Rp0)",60000,60000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0028,"Tagihan KJ-0028 (Member: Tidak, Diskon: Rp0)",25000,25000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0029,"Tagihan KJ-0029 (Member: Tidak, Diskon: Rp0)",113400,113400,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0030,"Tagihan KJ-0030 (Member: Tidak, Diskon: Rp0)",90000,90000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0031,"Tagihan KJ-0031 (Member: Tidak, Diskon: Rp0)",80000,80000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0032,"Tagihan KJ-0032 (Member: Tidak, Diskon: Rp0)",82400,82400,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0033,"Tagihan KJ-0033 (Member: Tidak, Diskon: Rp0)",75000,75000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0034,"Tagihan KJ-0034 (Member: Tidak, Diskon: Rp0)",30000,30000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0035,"Tagihan KJ-0035 (Member: Tidak, Diskon: Rp0)",134000,134000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0036,"Tagihan KJ-0036 (Member: Tidak, Diskon: Rp0)",60000,60000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0037,"Tagihan KJ-0037 (Member: Tidak, Diskon: Rp0)",25000,25000,0,COCOK
+Laporan Transaksi (Per Kunjungan),KJ-0038,"Tagihan KJ-0038 (Member: Tidak, Diskon: Rp0)",125400,125400,0,COCOK

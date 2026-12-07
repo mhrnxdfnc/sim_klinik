@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =================================================================== -->
+    <!-- DASHBOARD KLINIK (4 KARTU KPI) & RINGKASAN LAPORAN (KF-06)          -->
+    <!-- =================================================================== -->
+    <record id="view_klinik_laporan_ringkasan_form" model="ir.ui.view">
+        <field name="name">klinik.laporan.ringkasan.form</field>
+        <field name="model">klinik.laporan.ringkasan</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard &amp; Ringkasan Laporan Klinik (KF-06)">
+                <header>
+                    <button name="action_buka_laporan_kunjungan"
+                            string="Buka Laporan Kunjungan"
+                            type="object"
+                            class="btn-primary"/>
+                    <button name="action_buka_laporan_stok_minimum"
+                            string="Buka Laporan Stok Obat (Di Bawah Minimum)"
+                            type="object"
+                            class="btn-warning"/>
+                    <button name="action_buka_laporan_transaksi"
+                            string="Buka Laporan Transaksi"
+                            type="object"
+                            class="btn-success"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Dashboard Klinik Sehat Sentosa</h1>
+                        <p class="text-muted">Ringkasan KPI Harian &amp; Rekapitulasi Laporan Kunjungan, Stok Obat, dan Transaksi</p>
+                    </div>
+
+                    <!-- 4 Kartu KPI Dashboard Klinik -->
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-md-6 mb-2">
+                            <div class="p-3 border rounded bg-light text-center">
+                                <div class="text-muted fw-bold small text-uppercase">1. Kunjungan Hari Ini</div>
+                                <div class="fs-2 fw-bold text-primary mt-1">
+                                    <field name="kpi_kunjungan_hari_ini" readonly="1"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-2">
+                            <div class="p-3 border rounded bg-light text-center">
+                                <div class="text-muted fw-bold small text-uppercase">2. Antrean Aktif</div>
+                                <div class="fs-2 fw-bold text-info mt-1">
+                                    <field name="kpi_antrean_aktif" readonly="1"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-2">
+                            <div class="p-3 border rounded bg-light text-center">
+                                <div class="text-muted fw-bold small text-uppercase">3. Obat di Bawah Minimum</div>
+                                <div class="fs-2 fw-bold text-danger mt-1">
+                                    <field name="kpi_obat_dibawah_minimum" readonly="1"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-2">
+                            <div class="p-3 border rounded bg-light text-center">
+                                <div class="text-muted fw-bold small text-uppercase">4. Pendapatan Hari Ini (Rp)</div>
+                                <div class="fs-2 fw-bold text-success mt-1">
+                                    <field name="kpi_pendapatan_hari_ini" readonly="1"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Filter Tanggal &amp; Periode Laporan">
+                            <field name="tanggal_referensi"/>
+                            <field name="tanggal_mulai"/>
+                            <field name="tanggal_selesai"/>
+                        </group>
+                        <group string="1. Rekapitulasi Kunjungan Periode">
+                            <field name="total_kunjungan"/>
+                            <field name="total_kunjungan_selesai"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="2. Rekapitulasi Transaksi &amp; Pendapatan Periode">
+                            <field name="total_tagihan_count"/>
+                            <field name="total_subtotal_layanan"/>
+                            <field name="total_subtotal_obat"/>
+                            <field name="total_diskon_member"/>
+                            <field name="total_pendapatan_bersih" class="fw-bold"/>
+                        </group>
+                        <group string="3. Rekapitulasi Stok Obat">
+                            <field name="total_jenis_obat"/>
+                            <field name="total_obat_stok_minimum"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action Dashboard Klinik -->
+    <record id="action_klinik_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard Klinik</field>
+        <field name="res_model">klinik.laporan.ringkasan</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Action Laporan Ringkasan -->
+    <record id="action_klinik_laporan_ringkasan" model="ir.actions.act_window">
+        <field name="name">Ringkasan Laporan Klinik</field>
+        <field name="res_model">klinik.laporan.ringkasan</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- =================================================================== -->
+    <!-- 1. LAPORAN KUNJUNGAN (Pivot & Graph: per dokter, per hari, layanan) -->
+    <!-- =================================================================== -->
+    <record id="view_klinik_kunjungan_pivot" model="ir.ui.view">
+        <field name="name">klinik.kunjungan.pivot</field>
+        <field name="model">klinik.kunjungan</field>
+        <field name="arch" type="xml">
+            <pivot string="Laporan Kunjungan Klinik" sample="1">
+                <field name="tanggal" interval="day" type="row"/>
+                <field name="layanan_id" type="row"/>
+                <field name="dokter_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_klinik_kunjungan_graph" model="ir.ui.view">
+        <field name="name">klinik.kunjungan.graph</field>
+        <field name="model">klinik.kunjungan</field>
+        <field name="arch" type="xml">
+            <graph string="Grafik Kunjungan per Dokter, Hari, dan Layanan" type="bar" sample="1">
+                <field name="tanggal" interval="day"/>
+                <field name="dokter_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_klinik_laporan_kunjungan" model="ir.actions.act_window">
+        <field name="name">Laporan Kunjungan</field>
+        <field name="res_model">klinik.kunjungan</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="view_klinik_kunjungan_search"/>
+    </record>
+
+    <!-- =================================================================== -->
+    <!-- 2. LAPORAN STOK OBAT (Filter "Di bawah minimum", Pivot & Graph)     -->
+    <!-- =================================================================== -->
+    <record id="view_klinik_obat_search" model="ir.ui.view">
+        <field name="name">product.product.obat.klinik.search</field>
+        <field name="model">product.product</field>
+        <field name="arch" type="xml">
+            <search string="Cari &amp; Filter Stok Obat">
+                <field name="default_code" string="Kode Obat"/>
+                <field name="name" string="Nama Obat"/>
+                <field name="satuan_klinik" string="Satuan"/>
+                <filter string="Di bawah minimum"
+                        name="filter_dibawah_minimum"
+                        domain="[('is_stok_minimum', '=', True)]"/>
+                <filter string="Stok Aman"
+                        name="filter_stok_aman"
+                        domain="[('is_stok_minimum', '=', False)]"/>
+                <group>
+                    <filter string="Satuan Obat" name="group_satuan" context="{'group_by': 'satuan_klinik'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_klinik_obat_pivot" model="ir.ui.view">
+        <field name="name">product.product.obat.klinik.pivot</field>
+        <field name="model">product.product</field>
+        <field name="arch" type="xml">
+            <pivot string="Laporan Stok Obat Klinik" sample="1">
+                <field name="name" type="row"/>
+                <field name="satuan_klinik" type="col"/>
+                <field name="stok_tersedia_stored" type="measure"/>
+                <field name="stok_minimal" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_klinik_obat_graph" model="ir.ui.view">
+        <field name="name">product.product.obat.klinik.graph</field>
+        <field name="model">product.product</field>
+        <field name="arch" type="xml">
+            <graph string="Grafik Stok Obat Saat Ini vs Stok Minimal" type="bar" sample="1">
+                <field name="name"/>
+                <field name="stok_tersedia_stored" type="measure"/>
+                <field name="stok_minimal" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_klinik_laporan_stok" model="ir.actions.act_window">
+        <field name="name">Laporan Stok Obat</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="domain">[('is_storable', '=', True), ('is_obat', '=', True)]</field>
+        <field name="search_view_id" ref="view_klinik_obat_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_klinik_obat_list')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_klinik_obat_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_klinik_obat_graph')})]"/>
+    </record>
+
+    <!-- =================================================================== -->
+    <!-- 3. LAPORAN TRANSAKSI (Pivot & Graph: Tagihan, Diskon, Pendapatan)   -->
+    <!-- =================================================================== -->
+    <record id="view_klinik_tagihan_search" model="ir.ui.view">
+        <field name="name">account.move.klinik.search</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <search string="Cari &amp; Filter Transaksi Klinik">
+                <field name="name" string="No. Tagihan"/>
+                <field name="kunjungan_id"/>
+                <field name="partner_id" string="Pasien"/>
+                <field name="no_rm"/>
+                <field name="dokter_klinik_id"/>
+                <field name="invoice_date"/>
+                <filter string="Hari Ini" name="filter_hari_ini"
+                        domain="[('invoice_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Filter Tanggal" name="filter_invoice_date" date="invoice_date"/>
+                <separator/>
+                <filter string="Pasien Member" name="filter_member" domain="[('is_member_klinik', '=', True)]"/>
+                <filter string="Pasien Non-Member" name="filter_non_member" domain="[('is_member_klinik', '=', False)]"/>
+                <group>
+                    <filter string="Dokter" name="group_dokter" context="{'group_by': 'dokter_klinik_id'}"/>
+                    <filter string="Tanggal Tagihan (Hari)" name="group_hari" context="{'group_by': 'invoice_date:day'}"/>
+                    <filter string="Status Member" name="group_member" context="{'group_by': 'is_member_klinik'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_klinik_tagihan_pivot" model="ir.ui.view">
+        <field name="name">account.move.klinik.pivot</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <pivot string="Laporan Transaksi &amp; Pendapatan Klinik" sample="1">
+                <field name="invoice_date" interval="day" type="row"/>
+                <field name="dokter_klinik_id" type="col"/>
+                <field name="subtotal_layanan" type="measure"/>
+                <field name="subtotal_obat" type="measure"/>
+                <field name="diskon_member" type="measure"/>
+                <field name="amount_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_klinik_tagihan_graph" model="ir.ui.view">
+        <field name="name">account.move.klinik.graph</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <graph string="Grafik Pendapatan &amp; Diskon Member per Hari dan Dokter" type="bar" sample="1">
+                <field name="invoice_date" interval="day"/>
+                <field name="dokter_klinik_id"/>
+                <field name="amount_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_klinik_laporan_transaksi" model="ir.actions.act_window">
+        <field name="name">Laporan Transaksi</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('kunjungan_id', '!=', False), ('state', '!=', 'cancel')]</field>
+        <field name="search_view_id" ref="view_klinik_tagihan_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_klinik_tagihan_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('view_klinik_tagihan_graph')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_klinik_tagihan_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('account.view_move_form')})]"/>
+    </record>
+</odoo>

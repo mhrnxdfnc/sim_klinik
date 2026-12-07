@@ -1,0 +1,20 @@
+================================================================================
+HASIL VERIFIKASI PEMULIHAN CADANGAN TC-16 (KNF-04) - SIM-KLINIK
+================================================================================
+Waktu Eksekusi               : 2026-11-25 13:15:32
+Database Asli                : sim_klinik
+Database Hasil Pemulihan     : sim_klinik_restore
+File Dump Database (-Fc)     : backup_sebelum/sim_klinik.dump (6,119,831 bytes)
+Arsip Filestore              : backup_sebelum/sim_klinik_filestore.tar.gz (3,207,401 bytes)
+--------------------------------------------------------------------------------
+Komponen Data                |      sim_klinik | sim_klinik_restore |    Selisih
+--------------------------------------------------------------------------------
+1. Jumlah Kunjungan          |              38 |                 38 |          0
+2. Jumlah Rekam Medis        |              38 |                 38 |          0
+3. Jumlah Resep (Header)     |              17 |                 17 |          0
+4. Jumlah Baris Item Resep   |              33 |                 33 |          0
+5. Jumlah Tagihan (Invoice)  |              38 |                 38 |          0
+6. Total Nilai Tagihan (Rp)  |       2,933,520 |          2,933,520 |          0
+--------------------------------------------------------------------------------
+STATUS AKHIR TC-16           : LULUS (PASS)
+================================================================================

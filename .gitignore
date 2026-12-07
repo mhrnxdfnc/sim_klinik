@@ -1,0 +1,24 @@
+# Python & Odoo
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.log
+!evidence/odoo_test_run.log
+*.swp
+.DS_Store
+Thumbs.db
+
+# IDE / Editor & Office Temp Files
+.idea/
+.vscode/
+*.iml
+~$*
+
+# Environment, Secrets, Backups & External Addons (SIM-Klinik)
+.env
+backup_sebelum/
+test_files/
+*.pdf
+oca_addons/

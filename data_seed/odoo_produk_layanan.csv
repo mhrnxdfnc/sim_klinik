@@ -1,0 +1,7 @@
+name,default_code,list_price
+Konsultasi Dokter Umum,LY01,60000
+Konsultasi Dokter Gigi,LY02,90000
+Pemeriksaan KIA / Kehamilan,LY03,80000
+Perawatan Luka Ringan,LY04,75000
+Cek Gula Darah,LY05,25000
+Surat Keterangan Sehat,LY06,30000

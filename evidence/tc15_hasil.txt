@@ -1,0 +1,18 @@
+================================================================================
+HASIL PENGUJIAN TC-15 (KNF-02 / BUG012) - IDLE SESSION TIMEOUT 30 MENIT
+================================================================================
+Waktu Eksekusi                     : 2026-11-25 13:15:43
+Modul Komunitas OCA                : auth_session_timeout (branch 19.0 - terpasang)
+Parameter Konfigurasi              : inactive_session_time_out_delay & sim_klinik.session_idle_timeout_seconds
+Nilai Produksi                     : 1800 detik (30 menit) [Dapat diatur ke 60 detik untuk uji manual UI]
+Akun Uji                           : dokter1@sehatsentosa.test
+--------------------------------------------------------------------------------
+1. Parameter Produksi Awal         : {'inactive_session_time_out_delay': '7200', 'sim_klinik.session_idle_timeout_seconds': '1800'}
+2. Login HTTP (/web/session/auth)  : Berhasil (uid = 10)
+3. Akses Data Sebelum Timeout      : BERHASIL (Sesi Aktif)
+4. Durasi Diam (Idle)              : 5 detik (batas uji sementara = 3 detik)
+5. Akses Data Setelah Idle Timeout : Ditolak Otomatis (odoo.http.SessionExpiredException / code=100)
+6. Parameter Dikembalikan Produksi : {'inactive_session_time_out_delay': '1800', 'sim_klinik.session_idle_timeout_seconds': '1800'} (1800 detik / 30 menit)
+--------------------------------------------------------------------------------
+STATUS AKHIR TC-15                 : LULUS (PASS)
+================================================================================
